@@ -1,0 +1,8 @@
+# Abaikan materi PDF & soal mentah lokal agar repo ringan untuk GitHub Pages
+*.pdf
+soal_dan_jawaban_post_test_pbo.md
+
+# File sistem / editor
+.DS_Store
+Thumbs.db
+.vscode/

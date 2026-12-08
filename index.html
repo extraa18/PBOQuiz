@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('pbo-quiz-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>PBO Master Quiz — Persiapan UAS Teori PBO (Java &amp; UML)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" id="brand-home-btn" class="brand" aria-label="Kembali ke beranda PBO Master Quiz">
+        <span class="brand-badge" aria-hidden="true">☕</span>
+        <span class="brand-text">
+          <strong>PBO Master</strong>
+          <small>UAS Teori Java &amp; UML</small>
+        </span>
+      </button>
+
+      <nav class="header-actions" aria-label="Kontrol aplikasi">
+        <button type="button" id="btn-cheatsheet" class="btn btn-ghost btn-sm">
+          <span aria-hidden="true">📘</span>
+          <span>Cheat Sheet</span>
+        </button>
+        <button type="button" id="btn-sound" class="btn btn-ghost btn-sm" aria-pressed="true" aria-label="Suara efek aktif">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hide-xs">Suara</span>
+        </button>
+        <button type="button" id="btn-theme" class="btn btn-ghost btn-sm" aria-label="Ganti tema terang atau gelap">
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+          <span class="visually-hidden">Ubah tema warna</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="container main-wrap" tabindex="-1">
+    <!-- ==================== VIEW 1: SETUP / HOME ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero-banner">
+        <div class="hero-copy">
+          <span class="pill-tag">50 Soal Terkurasi • Java &amp; UML Class Diagram</span>
+          <h1 id="home-title">Siap Taklukkan UAS Teori PBO?</h1>
+          <p class="hero-desc">
+            Latihan interaktif bergaya Quizizz yang disusun dari modul kuliah <code>T1–T16</code> dan pola soal post-test dosen. Pilih mode belajar, filter bab, dan kejar streak tertinggi!
+          </p>
+        </div>
+        <div class="hero-stats" id="history-summary" aria-label="Statistik belajarmu">
+          <div class="stat-mini">
+            <span class="stat-label">Skor Terbaik</span>
+            <strong id="stat-best-score">0</strong>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-label">Rata-rata Akurasi</span>
+            <strong id="stat-avg-acc">–</strong>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-label">Soal Dikerjakan</span>
+            <strong id="stat-total-answered">0</strong>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-label">Catatan Salah</span>
+            <strong id="stat-wrong-bank">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Card 1: Mode & Settings -->
+        <div class="panel">
+          <h2 class="panel-title">1. Pilih Mode &amp; Pengaturan</h2>
+
+          <fieldset class="mode-fieldset">
+            <legend class="field-legend">Mode Belajar</legend>
+            <div class="mode-cards">
+              <label class="mode-card" for="mode-practice">
+                <input type="radio" id="mode-practice" name="quiz-mode" value="practice" checked>
+                <span class="mode-card-body">
+                  <span class="mode-icon" aria-hidden="true">⚡</span>
+                  <strong>Mode Latihan</strong>
+                  <small>Pembahasan langsung tampil setelah tiap soal. Bisa jeda timer.</small>
+                </span>
+              </label>
+
+              <label class="mode-card" for="mode-exam">
+                <input type="radio" id="mode-exam" name="quiz-mode" value="exam">
+                <span class="mode-card-body">
+                  <span class="mode-icon" aria-hidden="true">🎯</span>
+                  <strong>Simulasi UAS</strong>
+                  <small>Seperti ujian sungguhan. Skor &amp; pembahasan muncul di akhir.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="settings-row">
+            <div class="control-group">
+              <label for="select-count" class="field-label">Jumlah Soal</label>
+              <select id="select-count" class="select-input">
+                <option value="10">10 Soal (Cepat)</option>
+                <option value="20" selected>20 Soal (Ideal)</option>
+                <option value="30">30 Soal (Intensif)</option>
+                <option value="all">Semua Soal Terpilih</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="select-timer" class="field-label">Timer per Soal</label>
+              <select id="select-timer" class="select-input">
+                <option value="30">30 Detik (Tantangan)</option>
+                <option value="45" selected>45 Detik (Standar)</option>
+                <option value="60">60 Detik (Santai)</option>
+                <option value="90">90 Detik (Analisis Kode)</option>
+                <option value="0">Tanpa Timer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <label class="check-inline" for="opt-shuffle-q">
+              <input type="checkbox" id="opt-shuffle-q" checked>
+              <span>Acak urutan soal</span>
+            </label>
+            <label class="check-inline" for="opt-shuffle-opt">
+              <input type="checkbox" id="opt-shuffle-opt" checked>
+              <span>Acak urutan opsi jawaban</span>
+            </label>
+          </div>
+
+          <div class="cta-stack">
+            <button type="button" id="btn-start-quiz" class="btn btn-primary btn-lg">
+              <span>Mulai Kuis Sekarang</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="btn-retry-saved-wrong" class="btn btn-secondary" hidden>
+              <span aria-hidden="true">🔁</span>
+              <span>Latih Soal yang Pernah Salah (<span id="saved-wrong-count">0</span>)</span>
+            </button>
+          </div>
+          <p id="setup-warning" class="form-hint error-text" hidden></p>
+        </div>
+
+        <!-- Card 2: Filter Topik -->
+        <div class="panel">
+          <div class="panel-head-row">
+            <h2 class="panel-title">2. Filter Topik / Bab</h2>
+            <div class="topic-quick-actions">
+              <button type="button" id="btn-select-all-topics" class="btn btn-link">Pilih Semua</button>
+              <button type="button" id="btn-select-core-topics" class="btn btn-link">Inti OOP &amp; UML</button>
+              <button type="button" id="btn-clear-topics" class="btn btn-link">Reset</button>
+            </div>
+          </div>
+          <p class="panel-sub">
+            Terpilih: <strong id="selected-pool-count">50</strong> soal dari <strong id="selected-topic-count">11</strong> topik.
+          </p>
+          <div id="topic-grid" class="topic-grid" role="group" aria-label="Daftar topik materi PBO">
+            <!-- Populated dynamically from questions.json -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ GAMEPLAY ==================== -->
+    <section id="view-quiz" class="view" hidden aria-labelledby="quiz-question-text">
+      <div class="quiz-hud">
+        <div class="hud-top">
+          <div class="hud-left">
+            <button type="button" id="btn-quit-quiz" class="btn btn-ghost btn-sm" aria-label="Keluar dari kuis">
+              <span aria-hidden="true">✕</span>
+              <span class="hide-xs">Keluar</span>
+            </button>
+            <span id="hud-mode-badge" class="badge badge-mode">Mode Latihan</span>
+            <span id="hud-counter" class="hud-counter">Soal 1 / 20</span>
+          </div>
+
+          <div class="hud-right">
+            <div id="hud-streak" class="streak-pill" aria-label="Streak jawaban benar beruntun">
+              <span aria-hidden="true">🔥</span>
+              <span id="hud-streak-val">0</span>
+            </div>
+            <div class="score-pill" aria-label="Skor saat ini">
+              <span class="score-label">Skor</span>
+              <strong id="hud-score-val">0</strong>
+            </div>
+            <div id="hud-timer-box" class="timer-pill" aria-label="Sisa waktu soal">
+              <span aria-hidden="true">⏱</span>
+              <strong id="hud-timer-val">45s</strong>
+              <button type="button" id="btn-pause-timer" class="icon-mini-btn" aria-label="Jeda timer" title="Jeda / Lanjut Timer">⏸</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" id="quiz-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progres kuis">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="timer-track" id="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="question-meta">
+          <span id="q-topic-badge" class="badge badge-topic">Topik</span>
+          <span id="q-type-badge" class="badge badge-type">Pilihan Ganda</span>
+          <span id="q-points-toast" class="points-toast" hidden>+120 pts</span>
+        </div>
+
+        <h1 id="quiz-question-text" class="question-text">Memuat soal...</h1>
+
+        <div id="q-code-wrap" class="code-wrap" hidden>
+          <div class="code-header">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="q-code-lang" class="code-lang">Java / UML</span>
+          </div>
+          <pre class="code-block"><code id="q-code-content"></code></pre>
+        </div>
+
+        <p id="q-multi-hint" class="multi-hint" hidden>
+          <span aria-hidden="true">☑️</span> Pilih <strong>semua</strong> jawaban yang benar, lalu klik <strong>Kunci Jawaban</strong>.
+        </p>
+
+        <div id="options-container" class="options-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="multi-submit-wrap" class="multi-submit-wrap" hidden>
+          <button type="button" id="btn-submit-multi" class="btn btn-primary btn-lg" disabled>
+            Kunci Jawaban (<span id="multi-selected-count">0</span> dipilih)
+          </button>
+        </div>
+
+        <!-- Feedback & Explanation Panel (Practice Mode) -->
+        <div id="feedback-panel" class="feedback-panel" hidden>
+          <div class="feedback-header">
+            <span id="feedback-icon" class="feedback-icon" aria-hidden="true">✅</span>
+            <div>
+              <h2 id="feedback-title" class="feedback-title">Tepat Sekali!</h2>
+              <p id="feedback-subtitle" class="feedback-subtitle">+135 poin • Streak 2x</p>
+            </div>
+          </div>
+          <div class="explanation-box">
+            <strong>Pembahasan:</strong>
+            <p id="feedback-explanation"></p>
+          </div>
+          <div class="feedback-actions">
+            <button type="button" id="btn-next-question" class="btn btn-primary">
+              <span>Soal Berikutnya</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <p class="keyboard-tip">
+        Tips keyboard: tekan <kbd>1</kbd>–<kbd>5</kbd> untuk memilih opsi, <kbd>Enter</kbd> untuk kunci/lanjut soal berikutnya.
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS ==================== -->
+    <section id="view-results" class="view" hidden aria-labelledby="results-title">
+      <div class="results-hero">
+        <div class="grade-ring" id="res-grade-ring">
+          <span class="grade-letter" id="res-grade">A</span>
+          <small id="res-accuracy-text">90%</small>
+        </div>
+        <div class="results-hero-info">
+          <span id="res-mode-label" class="pill-tag">Hasil Simulasi UAS</span>
+          <h1 id="results-title">Luar Biasa! Siap Menghadapi UAS!</h1>
+          <p id="res-message" class="hero-desc"></p>
+          <div class="results-actions">
+            <button type="button" id="btn-retry-wrong-now" class="btn btn-primary" hidden>
+              <span aria-hidden="true">🎯</span>
+              <span>Ulangi Soal Salah (<span id="res-wrong-btn-count">0</span>)</span>
+            </button>
+            <button type="button" id="btn-play-again" class="btn btn-secondary">
+              <span aria-hidden="true">🔄</span>
+              <span>Main Lagi (Topik Sama)</span>
+            </button>
+            <button type="button" id="btn-back-home" class="btn btn-ghost">
+              <span>← Kembali ke Beranda</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Ringkasan skor akhir">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Skor</span>
+          <strong id="res-score" class="kpi-val accent-purple">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Benar</span>
+          <strong id="res-correct" class="kpi-val accent-green">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Salah / Habis Waktu</span>
+          <strong id="res-wrong" class="kpi-val accent-rose">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Streak Tertinggi</span>
+          <strong id="res-max-streak" class="kpi-val accent-amber">0🔥</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Rata-rata Waktu</span>
+          <strong id="res-avg-time" class="kpi-val">0d</strong>
+        </div>
+      </div>
+
+      <div class="panel topic-analytics-panel">
+        <div class="panel-head-row">
+          <h2 class="panel-title">Akurasi per Topik (Diurutkan dari yang Perlu Diperkuat)</h2>
+        </div>
+        <div id="topic-breakdown-list" class="topic-breakdown-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="panel review-panel">
+        <div class="panel-head-row review-header">
+          <h2 class="panel-title">Review Soal &amp; Pembahasan</h2>
+          <div class="review-tabs" role="tablist" aria-label="Filter review soal">
+            <button type="button" role="tab" class="tab-btn active" data-filter="wrong" aria-selected="true">
+              Salah (<span id="tab-count-wrong">0</span>)
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-filter="all" aria-selected="false">
+              Semua (<span id="tab-count-all">0</span>)
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-filter="correct" aria-selected="false">
+              Benar (<span id="tab-count-correct">0</span>)
+            </button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PBO Master Quiz • Sumber: <code>questions.json</code> &amp; <code>resume_materi_uas.md</code></span>
+      <button type="button" id="btn-reset-history" class="btn btn-link">Hapus Riwayat Lokal</button>
+    </div>
+  </footer>
+
+  <!-- ==================== NATIVE DIALOG: CHEAT SHEET ==================== -->
+  <dialog id="dialog-cheatsheet" class="modal-dialog" aria-labelledby="cheatsheet-title">
+    <div class="modal-header">
+      <h2 id="cheatsheet-title">📘 Ringkasan Cepat UAS Teori PBO</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog aria-label="Tutup ringkasan">✕</button>
+    </div>
+    <div class="modal-body cheat-body">
+      <div class="cheat-grid">
+        <section class="cheat-card">
+          <h3>4 Pilar OOP &amp; Relasi Kata</h3>
+          <ul>
+            <li><strong>Encapsulation:</strong> Lindungi atribut (<code>private</code>) + <code>public</code> getter/setter.</li>
+            <li><strong>Abstraction:</strong> Sembunyikan detail implementasi (<code>abstract class</code> &amp; <code>interface</code>).</li>
+            <li><strong>Inheritance:</strong> Pewarisan <code>extends</code> (hubungan <strong>is-a</strong>). Root class = <code>Object</code>.</li>
+            <li><strong>Polymorphism:</strong> Method sama, perilaku beda (<strong>Overload</strong> &amp; <strong>Override</strong>, VMI).</li>
+            <li><strong>Aggregation:</strong> Hubungan <strong>has-a</strong>. <strong>Function vs Procedure:</strong> dibedakan oleh <em>Return Value</em>.</li>
+          </ul>
+        </section>
+
+        <section class="cheat-card">
+          <h3>Matriks Access Modifiers</h3>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th scope="col">Modifier</th>
+                <th scope="col">UML</th>
+                <th scope="col">Class</th>
+                <th scope="col">Pkg</th>
+                <th scope="col">Sub (Diff)</th>
+                <th scope="col">Other</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>public</code></td><td><code>+</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td><code>protected</code></td><td><code>#</code></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+              <tr><td><code>default</code>*</td><td><code>~</code></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td><code>private</code></td><td><code>-</code></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+            </tbody>
+          </table>
+          <small>*Tanpa modifier (mis. <code>int umur;</code>). <code>default</code> bukan keyword access modifier!</small>
+        </section>
+
+        <section class="cheat-card">
+          <h3>6 Relasi UML Class Diagram</h3>
+          <ul>
+            <li><strong>Association</strong> (<code>───&gt;</code>): Atribut global, <em>tanpa</em> <code>new</code> (di-inject).</li>
+            <li><strong>Dependency</strong> (<code>- - &gt;</code>): Hanya parameter/variabel lokal method, <em>tanpa</em> <code>new</code>.</li>
+            <li><strong>Aggregation</strong> (<code>◇───</code>): Ada <code>new</code> di method biasa (bukan constructor) / lokal.</li>
+            <li><strong>Composition</strong> (<code>◆───</code>): Atribut global + langsung <code>new</code> di deklarasi/constructor.</li>
+            <li><strong>Generalization</strong> (<code>───▷</code>): <code>extends</code> (pewarisan).</li>
+            <li><strong>Realization</strong> (<code>- - ▷</code>): <code>implements</code> interface.</li>
+          </ul>
+        </section>
+
+        <section class="cheat-card">
+          <h3>Jebakan Paling Sering Keluar</h3>
+          <ul>
+            <li><strong>UML Notasi:</strong> <em>Italic</em> = <code>abstract</code>; <u>Underline</u> = <code>static</code>; <code>ALL_CAPS</code> = <code>final</code>.</li>
+            <li><strong>Coupling:</strong> <strong>Fan-Out</strong> = panah keluar dari class; <strong>Fan-In</strong> = panah masuk ke class.</li>
+            <li><strong>Interface:</strong> Variabel otomatis <code>public static final</code>; method <code>public abstract</code>.</li>
+            <li><strong>Urutan Header:</strong> <code>extends</code> wajib sebelum <code>implements</code>.</li>
+            <li><strong>String Pool:</strong> <code>==</code> cek alamat memori; <code>.equals()</code> cek isi teks.</li>
+            <li><strong>Letter Case:</strong> Class = <em>PascalCase</em>, Method/Var = <em>camelCase</em>, <code>HoTMaiL</code> = <em>Studly Caps</em>.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE DIALOG: QUIT CONFIRM ==================== -->
+  <dialog id="dialog-quit" class="modal-dialog modal-sm" aria-labelledby="quit-title">
+    <div class="modal-header">
+      <h2 id="quit-title">Keluar dari Sesi Kuis?</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog aria-label="Batal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Progres sesi kuis yang sedang berjalan belum akan disimpan ke statistik hasil akhir.</p>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Lanjutkan Kuis</button>
+        <button type="button" id="btn-confirm-quit" class="btn btn-danger">Ya, Keluar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fallback data for file:// opening when fetch() is blocked by browser CORS -->
+  <script src="questions-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
