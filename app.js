@@ -8,14 +8,9 @@
 
   const STORAGE_HISTORY_KEY = 'pbo-quiz-history-v1';
   const STORAGE_THEME_KEY = 'pbo-quiz-color-scheme';
-  const CORE_TOPICS = new Set([
-    'Dasar OOP & Constructor',
-    'Enkapsulasi & Access Modifier',
-    'Inheritance & Super',
-    'Overriding & Overloading',
-    'Polymorphism & Casting',
-    'Abstract, Interface & Inner Class',
-    'UML Class Diagram & Coupling'
+  const UML_TOPICS = new Set([
+    '9. Class Diagram & Konversi Java',
+    '10. Class Relationship & Multiplicity'
   ]);
   const TILE_COLORS = [
     'var(--tile-0)',
@@ -172,7 +167,7 @@
   function highlightCode(raw) {
     const escaped = escapeHtml(raw);
     const tokenRegex =
-      /(\/\/[^\n]*)|(&quot;[^&]*?&quot;|"[^"\n]*")|(───▷|- - ▷|- - &gt;|◆───|◇───|───)|\b(public|private|protected|class|interface|abstract|extends|implements|static|final|void|new|this|super|return|if|else|for|while|do|switch|case|default|break|continue|try|catch|finally|throw|throws|package|import|instanceof|int|double|float|long|short|byte|char|boolean|true|false|null)\b|\b(String|System|Object|Exception|IOException|FileNotFoundException|EOFException|RuntimeException|Integer|Math|Parent|Child|Employee|Manager|Mahasiswa|Tugas|Jurusan|SmartCard|Email|Outer|NonStaticInner|StaticInner|Tanggal|Citrus|Grapefruit|Tangelo|Ski|DownhillSki|Class[A-F])\b|\b(\d+(?:_\d+)*[FL]?)\b/g;
+      /(\/\/[^\n]*)|(&quot;[^&]*?&quot;|"[^"\n]*")|(───▷|- - ▷|- - &gt;|◆───|◇───|───)|\b(public|private|protected|class|interface|abstract|extends|implements|static|final|void|new|this|super|return|if|else|for|while|do|switch|case|default|break|continue|try|catch|finally|throw|throws|package|import|instanceof|int|double|float|long|short|byte|char|boolean|true|false|null)\b|\b(String|System|Object|Exception|IOException|Parent|Child|Employee|Manager|Pegawai|Manajer|Mahasiswa|Tugas|Jurusan|EMoney|FrameRegister|TextField|Button|Nasabah|Bentuk|Persegi|Kotak|Vehicle|Flyer|Burung|IDataManager|Tanggal|Citrus|Grapefruit|Tangelo|Ski|DownhillSki|Baby|Class[A-F])\b|\b(\d+(?:_\d+)*[FL]?)\b/g;
 
     return escaped.replace(tokenRegex, (match, com, str, uml, kw, type, num) => {
       if (com) return `<span class="tok-com">${com}</span>`;
@@ -479,7 +474,10 @@
     // Code snippet
     if (q.code_snippet) {
       els.qCodeWrap.hidden = false;
-      const isUml = q.code_snippet.includes('───') || q.code_snippet.includes('- - >');
+      const isUml =
+        q.code_snippet.includes('───') ||
+        q.code_snippet.includes('- - >') ||
+        q.code_snippet.includes('+---');
       els.qCodeLang.textContent = isUml ? 'UML Class Diagram' : 'Java';
       els.qCodeContent.innerHTML = highlightCode(q.code_snippet);
     } else {
@@ -1058,7 +1056,7 @@
 
     els.btnSelectCoreTopics.addEventListener('click', () => {
       els.topicGrid.querySelectorAll('input[name="topic-filter"]').forEach((cb) => {
-        cb.checked = CORE_TOPICS.has(cb.value);
+        cb.checked = UML_TOPICS.has(cb.value);
       });
       updateSelectedTopicCounts();
     });

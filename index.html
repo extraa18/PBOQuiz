@@ -56,10 +56,10 @@
     <section id="view-home" class="view active" aria-labelledby="home-title">
       <div class="hero-banner">
         <div class="hero-copy">
-          <span class="pill-tag">50 Soal Terkurasi • Java &amp; UML Class Diagram</span>
+          <span class="pill-tag">55 Soal • 100% Sesuai 10 Kisi-Kisi Resmi UAS</span>
           <h1 id="home-title">Siap Taklukkan UAS Teori PBO?</h1>
           <p class="hero-desc">
-            Latihan interaktif bergaya Quizizz yang disusun dari modul kuliah <code>T1–T16</code> dan pola soal post-test dosen. Pilih mode belajar, filter bab, dan kejar streak tertinggi!
+            Latihan interaktif bergaya Quizizz yang sudah diselaraskan penuh dengan <strong>10 poin kisi-kisi UAS</strong> dosen (OOP Fundamental hingga Class Diagram, Relationship &amp; Multiplicity).
           </p>
         </div>
         <div class="hero-stats" id="history-summary" aria-label="Statistik belajarmu">
@@ -163,12 +163,12 @@
             <h2 class="panel-title">2. Filter Topik / Bab</h2>
             <div class="topic-quick-actions">
               <button type="button" id="btn-select-all-topics" class="btn btn-link">Pilih Semua</button>
-              <button type="button" id="btn-select-core-topics" class="btn btn-link">Inti OOP &amp; UML</button>
+              <button type="button" id="btn-select-core-topics" class="btn btn-link">Fokus UML (9–10)</button>
               <button type="button" id="btn-clear-topics" class="btn btn-link">Reset</button>
             </div>
           </div>
           <p class="panel-sub">
-            Terpilih: <strong id="selected-pool-count">50</strong> soal dari <strong id="selected-topic-count">11</strong> topik.
+            Terpilih: <strong id="selected-pool-count">55</strong> soal dari <strong id="selected-topic-count">10</strong> topik.
           </p>
           <div id="topic-grid" class="topic-grid" role="group" aria-label="Daftar topik materi PBO">
             <!-- Populated dynamically from questions.json -->
@@ -416,14 +416,14 @@
         </section>
 
         <section class="cheat-card">
-          <h3>Jebakan Paling Sering Keluar</h3>
+          <h3>Multiplicity &amp; Konversi UML ↔ Java</h3>
           <ul>
-            <li><strong>UML Notasi:</strong> <em>Italic</em> = <code>abstract</code>; <u>Underline</u> = <code>static</code>; <code>ALL_CAPS</code> = <code>final</code>.</li>
-            <li><strong>Coupling:</strong> <strong>Fan-Out</strong> = panah keluar dari class; <strong>Fan-In</strong> = panah masuk ke class.</li>
-            <li><strong>Interface:</strong> Variabel otomatis <code>public static final</code>; method <code>public abstract</code>.</li>
-            <li><strong>Urutan Header:</strong> <code>extends</code> wajib sebelum <code>implements</code>.</li>
-            <li><strong>String Pool:</strong> <code>==</code> cek alamat memori; <code>.equals()</code> cek isi teks.</li>
-            <li><strong>Letter Case:</strong> Class = <em>PascalCase</em>, Method/Var = <em>camelCase</em>, <code>HoTMaiL</code> = <em>Studly Caps</em>.</li>
+            <li><strong><code>1</code> (tepat 1) / <code>0..1</code> (opsional):</strong> Atribut objek tunggal (<code>Dosen wali;</code>).</li>
+            <li><strong><code>0..*</code> / <code>*</code> (0..banyak) / <code>1..*</code> (min 1):</strong> Koleksi / Array (<code>List&lt;Item&gt;</code> atau <code>Item[]</code>).</li>
+            <li><strong>Cara Baca:</strong> <code>Dosen [1] ── [0..*] Mhs</code> → 1 Dosen membimbing 0..* Mhs; 1 Mhs dibimbing 1 Dosen.</li>
+            <li><strong>Notasi UML:</strong> <em>Italic</em> = <code>abstract</code>; <u>Underline</u> = <code>static</code>; <code>ALL_CAPS</code> = <code>final</code>.</li>
+            <li><strong>Interface vs Abstract:</strong> Interface = <code>public abstract</code> method &amp; <code>public static final</code> var, tanpa constructor. Urutan: <code>extends</code> sebelum <code>implements</code>.</li>
+            <li><strong>Coupling:</strong> <strong>Fan-Out</strong> = panah keluar; <strong>Fan-In</strong> = panah masuk.</li>
           </ul>
         </section>
       </div>

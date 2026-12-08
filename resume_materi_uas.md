@@ -1,356 +1,201 @@
-# Resume Materi UAS Teori PBO (Java & UML)
+# Resume Materi UAS Teori PBO (100% Sesuai Kisi-Kisi Resmi)
 
-> **Disusun dari:** Modul Kuliah `T0`–`T16` (PENS) dan diselaraskan dengan pola soal acuan di `soal_dan_jawaban_post_test_pbo.md`.  
-> **Fokus:** Poin-poin inti (*high-yield concepts*), tabel perbandingan, aturan teknis Java, dan pemetaan UML Class Diagram yang paling berpotensi keluar di UAS.
-
----
-
-## Analisis Pola Soal Dosen (Acuan Post-Test)
-
-Berdasarkan analisis 32 soal pada `soal_dan_jawaban_post_test_pbo.md`, karakteristik soal ujian dosen memiliki pola berikut:
-1. **Definisi & Pembedaan Konsep Inti OOP:** Membedakan 4 pilar OOP (*Encapsulation, Inheritance, Polymorphism, Abstraction*), *is-a* vs *has-a*, *overloading* vs *overriding*, serta *function* vs *procedure*.
-2. **Aturan Keyword & Sintaks Java (Termasuk Jebakan "Kecuali" & "Tidak Ada yang Benar"):**
-   - Keyword penting: `extends`, `implements`, `this`, `super`, `new`, `instanceof`, `abstract`, `final`, `static`.
-   - Jebakan **default access modifier** (misal `int umur;` tanpa modifier → akses `default`, bukan `public`/`private`/`protected`).
-   - Jebakan penukaran urutan saat instansiasi objek (`NamaClass namaObjek = new NamaClass();`).
-   - Ciri-ciri *constructor*, *abstract class*, dan *interface*.
-3. **Konvensi Penulisan (Java Naming Convention & Letter Case):** Membedakan *Pascal Case*, *Camel Case*, *Snake/Pothole Case*, *Train/Kebab Case*, *All Caps*, dan *Studly Caps*.
-4. **UML Class Diagram & Metrik Coupling:**
-   - Notasi kompartemen, visibility (`+`, `-`, `#`, `~`), cetak miring (*abstract*), garis bawah (*static*).
-   - Identifikasi **6 relasi resmi Class Diagram** (soal pilihan jamak/checkbox dengan pengecoh istilah palsu seperti *interfensi, reduksi, transisi, spesifikasi*).
-   - Pengenalan **6 simbol panah UML** serta pemetaannya ke studi kasus/kode Java (misal *Composition* pada komponen UI milik `Frame`).
-   - Pembacaan diagram pewarisan dan perhitungan metrik **Fan-Out / Fan-In**.
+> **Cakupan:** Disusun 1-per-1 mengikuti **10 poin Kisi-Kisi UAS** dari dosen, bersumber dari modul `T1`–`T10` (PENS) dan pola soal `soal_dan_jawaban_post_test_pbo.md`.
 
 ---
 
-## Bab 1: Konsep Dasar OOP, Class, Object, Method & Constructor (`T1-3`)
-
-### 1.1 Paradigma OOP & 4 Pilar Utama
-- **OOP (*Object-Oriented Programming*):** Paradigma yang menyatukan data (**atribut/state**) dan fungsi (**method/behavior**) ke dalam satu kesatuan bernama **objek**. Cocok dan *scalable* untuk sistem berskala besar (berbeda dengan *procedural* yang menyusun langkah-langkah terpisah dari data).
+## 1. OOP Fundamental (Class, Object, Attribute, Method)
+- **OOP (*Object-Oriented Programming*):** Paradigma yang menggabungkan data (**attribute/state**) dan perilaku (**method/behavior**) dalam satu kesatuan **objek**.
 - **4 Pilar Utama OOP:**
-  1. **Encapsulation (Enkapsulasi):** Membungkus atribut dan method dalam satu class serta **melindungi atribut** agar tidak dapat diakses langsung dari luar class (menggunakan modifier `private` + method `public` *getter-setter*).
-  2. **Abstraction (Abstraksi):** **Menyembunyikan detail implementasi** yang kompleks dan hanya menampilkan fitur/antarmuka penting ke pengguna (diimplementasikan lewat `abstract class` dan `interface`).
-  3. **Inheritance (Pewarisan):** Mekanisme penurunan atribut dan method dari *parent class* (*superclass*) ke *child class* (*subclass*) menggunakan keyword `extends`. Memiliki hubungan **"is-a"** (*adalah*).
-  4. **Polymorphism (Polimorfisme):** Kemampuan **method yang sama untuk berperilaku berbeda** pada class yang berbeda, atau kemampuan objek bertipe *parent* merujuk pada instance *subclass*. Dibagi menjadi 2 jenis: **Overloading** (*compile-time/static*) dan **Overriding** (*runtime/dynamic*).
-
-### 1.2 Class, Object, Atribut, Method & Function vs Procedure
-- **Class:** *Blueprint* / *template* / prototipe yang mendefinisikan atribut dan method secara umum.
-- **Object (Instance):** Hasil nyata dari instansiasi sebuah class. Proses pembuatannya disebut **instantiation** menggunakan operator **`new`**.
-  - Sintaks instansiasi yang benar: `NamaClass namaObjek = new NamaClass();` (Contoh: `Buah apel = new Buah();`).
-  - Pengaksesan anggota objek menggunakan notasi titik (`.`): `objek.atribut` atau `objek.method()`.
-- **Urutan Top-Level Element pada File `.java`:**
-  1. `package` declaration
-  2. `import` statements
-  3. `class` definitions
-- **Function vs Procedure (Method):**
-  - Faktor pembeda utama: **Return Value** (nilai kembalian).
-  - **Function:** Mengembalikan nilai (memiliki tipe return selain `void` dan statement `return`).
-  - **Procedure:** Tidak mengembalikan nilai (bertipe `void`).
-- **Struktur `public static void main(String[] args)`:**
-  - `public`: Dapat diakses oleh JVM dari luar class.
-  - `static`: Dapat dieksekusi langsung tanpa harus membuat instance/objek class terlebih dahulu.
-  - `void`: Tidak mengembalikan nilai.
-  - `String[] args`: Parameter array untuk menerima argumen dari *command line*.
-
-### 1.3 Constructor & Reference Type
-- **Constructor:** Kode khusus yang **pertama kali dijalankan** secara otomatis saat instansiasi objek (`new`).
-- **Ciri-ciri Constructor (Sering keluar di soal "kecuali"):**
-  1. Nama **harus sama persis** dengan nama class.
-  2. **Tidak memiliki return type**, bahkan **`void` pun tidak boleh**.
-  3. Tidak dapat dipanggil secara langsung seperti method biasa; harus dipanggil melalui operator **`new`** (atau `this()`/`super()` di dalam constructor lain).
-  4. **Boleh memiliki parameter** sebanyak `0..n` (bisa di-*overload*).
-- **Default Constructor:**
-  - Dibuat otomatis oleh kompiler (*no-argument*, berisi `super()`, access modifier mengikuti class-nya) **HANYA JIKA** programmer tidak menulis constructor sama sekali.
-  - **Aturan Penting:** Begitu satu constructor eksplisit ditulis (meski berparameter), **default constructor otomatis hilang**.
-- **Keyword `this`:** Merujuk pada **objek saat ini** (*current instance*), misal `this.nama` (membedakan atribut dengan parameter lokal) atau `this(...)` (memanggil constructor lain di class yang sama).
-- **Reference Type & Proses `new()`:**
-  - Urutan saat `new` dipanggil: (1) Alokasi memori & set nilai default (`0`, `false`, `null`) → (2) Inisialisasi nilai atribut eksplisit → (3) Eksekusi constructor → (4) Pengembalian referensi alamat memori ke variabel objek.
-  - **Aliasing Reference:** Jika `MyDate y = x;`, maka `x` dan `y` menunjuk ke **alamat memori objek yang sama** (bukan menyalin objek).
-
-### 1.4 Java Naming Convention & Letter Case
-| Gaya Penulisan (*Letter Case*) | Contoh | Kegunaan Standar di Java |
-|---|---|---|
-| **Pascal Case** (*UpperCamelCase*) | `LoginForm`, `MyClass`, `DataManager` | Nama **Class** (kata benda) dan **Interface** |
-| **Camel Case** (*lowerCamelCase*) | `getName()`, `hitungLuas()`, `nilaiAkhir` | Nama **Method** (kata kerja) dan **Variabel** |
-| **All Caps / Screaming Snake Case** | `MAX_VALUE`, `DB_NAME` | Nama **Konstanta** (`static final`) |
-| **Snake Case / Pothole Case** | `nama_lengkap`, `jumlah_siswa` | (Umum di Python/SQL/C, bukan konvensi variabel Java) |
-| **Train Case / Kebab Case** | `data-mahasiswa`, `Login-Form` | (Tidak valid sebagai identifier Java karena tanda `-`) |
-| **Studly Caps** | `HoTMaiL`, `sPoNgEbOb` | Campuran huruf besar-kecil tidak beraturan |
+  1. **Encapsulation:** Melindungi atribut class agar tidak diakses langsung dari luar class (`private` + `public` getter/setter).
+  2. **Abstraction:** Menyembunyikan detail implementasi dan hanya menampilkan antarmuka penting (`abstract class` & `interface`).
+  3. **Inheritance:** Pewarisan sifat dari superclass ke subclass (`extends`, hubungan **is-a**).
+  4. **Polymorphism:** Method yang sama berperilaku berbeda pada class berbeda (**Overload** & **Override**).
+- **Class vs Object:**
+  - **Class:** *Blueprint* / *template* umum yang mendefinisikan atribut dan method.
+  - **Object (Instance):** Wujud nyata hasil **instansiasi** class menggunakan operator **`new`**.
+  - Sintaks benar: `NamaClass namaObjek = new NamaClass();` (contoh: `Buah apel = new Buah();`).
+  - Akses anggota objek: notasi titik (`.`), misal `apel.warna` atau `apel.info()`.
+- **Reference Aliasing:** Jika `Tanggal d2 = d1;`, keduanya menunjuk ke **alamat memori objek yang sama** (perubahan pada `d2` ikut mengubah `d1`).
+- **Function vs Procedure:** Dibedakan oleh **Return Value** (Function mengembalikan nilai non-`void`; Procedure bertipe `void`).
+- **Urutan Top-Level File `.java`:** `package` → `import` → `class`.
+- **Java Naming Convention & Letter Case:**
+  - **Class / Interface:** *Pascal Case* (`LoginForm`, `IDataManager`)
+  - **Method / Variable:** *Camel Case* (`getName()`, `hitungLuas()`, `nilaiAkhir`)
+  - **Constant (`static final`):** *All Caps* (`MAX_VALUE`, `DB_NAME`)
+  - **Lainnya:** *Snake/Pothole Case* (`nama_lengkap`), *Train Case* (`nama-lengkap`), *Studly Caps* (`HoTMaiL`).
 
 ---
 
-## Bab 2: Enkapsulasi & Access Modifiers (`T4`)
+## 2. Encapsulation (Access Modifier, Getter, Setter)
+- **Tujuan Enkapsulasi:** Menjaga keamanan & integritas data dengan menyembunyikan atribut (`private`) dan menyediakan akses baca/tulis terkontrol melalui method **`public` getter (`getX()`) dan setter (`setX(...)`)**.
+- **Matriks 4 Access Modifiers di Java:**
 
-### 2.1 Konsep Enkapsulasi & Information Hiding
-- Menyembunyikan detail data (atribut dibuat `private`) agar integritas data terjaga dan tidak dimodifikasi sembarangan dari luar class.
-- Akses baca/tulis dari luar class dilakukan secara terkontrol melalui method **`public` getter dan setter**.
-
-### 2.2 Matriks Access Modifiers di Java
-Satu *class feature* (class, atribut, method, constructor) **maksimal hanya boleh memiliki satu** access modifier.
-
-| Access Modifier | Simbol UML | Class yang Sama | Package yang Sama | Subclass di Package Beda | Class Lain di Package Beda |
+| Access Modifier | Simbol UML | Class Sama | Package Sama | Subclass (Package Beda) | Class Lain (Package Beda) |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **`public`** | `+` | ✅ | ✅ | ✅ | ✅ |
 | **`protected`** | `#` | ✅ | ✅ | ✅ | ❌ |
 | **`default`** *(tanpa keyword)* | `~` | ✅ | ✅ | ❌ | ❌ |
 | **`private`** | `-` | ✅ | ❌ | ❌ | ❌ |
 
-- **Jebakan Penting:**
-  - `default` **BUKAN keyword Java untuk access modifier**! Menulis `default int x;` adalah *compile error*. Mode `default` (*package-private*) otomatis aktif jika tidak menuliskan modifier apa pun (misal: `int umur;`).
-  - `public protected int x;` adalah **ilegal** (tidak boleh menggabungkan dua access modifier).
-  - Top-level class hanya boleh menggunakan modifier `public` atau `default` (bukan `private`/`protected`). `private` dan `protected` dapat digunakan pada atribut, method, constructor, dan *inner class*.
-  - Atribut/method `private` **tidak dapat diakses langsung oleh subclass** maupun class lain.
+- **Jebakan Klasik Ujian:**
+  - Deklarasi tanpa modifier (misal `int umur;`) otomatis bermode **`default`** (*package-private*).
+  - `default` **BUKAN keyword** access modifier (`default int x;` → *compile error*).
+  - Maksimal **1 access modifier** per member (`public protected int x;` → *compile error*).
+  - Member `private` **tidak dapat diakses langsung oleh subclass** maupun class lain.
+  - Member `default` **tidak dapat diakses oleh subclass di package berbeda**.
 
 ---
 
-## Bab 3: Inheritance (Pewarisan) (`T5`)
+## 3. Constructor, `this`, dan `super`
+- **Ciri-Ciri Constructor (Sering jadi soal "kecuali"):**
+  1. Nama **sama persis** dengan nama class.
+  2. **Tidak memiliki return type**, termasuk **`void` pun dilarang**.
+  3. Tidak dapat dipanggil langsung seperti method biasa; otomatis dipanggil pertama kali saat instansiasi dengan operator **`new`**.
+  4. **Boleh memiliki parameter** `0..n` (*constructor overloading*).
+- **Default Constructor:**
+  - Dibuat otomatis oleh kompiler (*no-arg*, berisi `super()`) **hanya jika** class tidak mendefinisikan constructor apa pun.
+  - **Aturan Kritis:** Begitu satu constructor eksplisit ditulis (misal `Mahasiswa(String nama)`), **default constructor otomatis hilang** (`new Mahasiswa()` → *compile error*).
+- **Keyword `this`:**
+  - Merujuk pada **objek saat ini** (*current instance*).
+  - `this.atribut`: membedakan atribut class dengan parameter lokal yang namanya sama.
+  - `this(...)`: memanggil constructor lain (*overloaded constructor*) dalam class yang sama (**wajib di baris pertama constructor**).
+- **Keyword `super`:**
+  - Merujuk pada **parent class (superclass)**.
+  - `super.atribut`: mengakses atribut milik parent (saat nama atribut sama / *variable hiding*).
+  - `super.method()`: memanggil method milik parent (saat sudah di-*override*).
+  - `super(...)`: memanggil constructor parent (**wajib di baris pertama constructor subclass**).
+  - **Catatan:** `this(...)` dan `super(...)` **tidak boleh** dipakai bersamaan dalam satu constructor (karena keduanya wajib di baris pertama).
+- **Konsekuensi Constructor Tidak Diwariskan:**
+  - Constructor parent selalu dieksekusi **lebih dulu** sebelum isi constructor subclass selesai.
+  - Jika parent hanya punya constructor berparameter (tanpa no-arg constructor) dan subclass tidak memanggil `super(arg)` secara eksplisit, kompiler menyisipkan `super()` → **Compile Error**.
 
-### 3.1 Konsep & Jenis Inheritance di Java
-- **Definisi:** Perluasan (*extension*) sebuah *parent/base/superclass* menjadi *child/subclass* menggunakan keyword **`extends`**.
-- **Kata penghubung relasi:** **`is-a`** (Contoh: `Manajer` *is a* `Pegawai`).
-- **Root Class:** Setiap class di Java yang tidak secara eksplisit meng-`extends` class lain secara otomatis mewarisi **`java.lang.Object`**.
-- **Jenis yang Didukung Java (untuk Class):**
-  - **Single Inheritance:** Satu subclass hanya boleh punya **satu** parent class langsung. (Java **tidak mendukung** *multiple inheritance* antar class untuk menghindari konflik method; solusinya memakai `interface`).
+---
+
+## 4. Inheritance (Superclass, Subclass, Pewarisan)
+- **Definisi:** Mekanisme perluasan (*extension*) sebuah **superclass / parent / base class** menjadi **subclass / child class** menggunakan keyword **`extends`**.
+- **Kata Penghubung:** **`is-a`** (Contoh: `Manajer` *is a* `Pegawai`).
+- **Root Class Java:** Setiap class tanpa `extends` eksplisit secara otomatis mewarisi **`java.lang.Object`**.
+- **Jenis Pewarisan Class di Java:**
+  - **Single Inheritance:** 1 subclass hanya punya 1 parent class langsung. *(Java tidak mendukung multiple inheritance antar class untuk mencegah konflik method).*
   - **Multilevel Inheritance:** Subclass dapat diturunkan lagi menjadi subclass berikutnya (`A` ← `B` ← `C`).
-
-### 3.2 Apa yang Diwariskan & Tidak Diwariskan
-- **Diwariskan:** Atribut dan method `public`, `protected`, serta `default` (jika berada dalam **package yang sama**).
-- **TIDAK Diwariskan / Tidak Dapat Diakses Langsung:**
-  - Member `private`.
-  - Member `default` jika subclass berada di **package berbeda**.
-  - **Constructor** tidak pernah diwariskan!
-
-### 3.3 Keyword `super` & Aturan Constructor Subclass
-- **`super.atribut`:** Mengakses atribut milik parent class (berguna saat terjadi *variable hiding* / nama atribut sama).
-- **`super.method()`:** Memanggil method milik parent class (berguna saat method telah di-*override*).
-- **`super()` / `super(arg)`:** Memanggil constructor parent class. **Wajib diletakkan pada baris pertama** constructor subclass.
-- **Urutan Eksekusi Constructor:** Constructor superclass **selalu dieksekusi lebih dulu** sebelum isi constructor subclass selesai dijalankan.
-- **Jebakan Compile Error:** Jika parent class hanya memiliki constructor berparameter (misal `Parent(String nama)`) dan tidak punya *no-arg constructor*, lalu subclass tidak secara eksplisit memanggil `super("...")`, maka kompiler otomatis menyisipkan `super()` → **COMPILE ERROR**.
+- **Yang Diwariskan vs Tidak Diwariskan:**
+  - **Diwariskan:** Atribut & method `public`, `protected`, serta `default` (dalam package sama).
+  - **TIDAK Diwariskan:** Member `private`, member `default` lintas package, dan **Constructor**.
 
 ---
 
-## Bab 4: Overriding & Overloading (`T6`)
+## 5. Method Overloading dan Overriding
 
-### 4.1 Perbandingan Method Overriding vs Method Overloading
-
-| Aspek | Overriding (*Runtime Polymorphism*) | Overloading (*Compile-Time Polymorphism*) |
+| Aspek | Method Overriding (*Runtime Polymorphism*) | Method Overloading (*Compile-Time Polymorphism*) |
 |---|---|---|
-| **Lokasi** | Antara **parent class dan subclass** (wajib ada inheritance) | Dalam **satu class yang sama** atau antar parent-subclass |
+| **Syarat Relasi** | Wajib ada **Inheritance** (parent & subclass) | Di **satu class yang sama** atau antar parent–subclass |
 | **Nama Method** | **Harus sama** | **Harus sama** |
 | **Daftar Parameter** | **Harus sama persis** (jumlah, tipe, urutan) | **Harus berbeda** (jumlah, tipe data, **atau** urutan tipe) |
-| **Return Type** | **Harus sama** (atau *covariant* subtype) | **Boleh sama, boleh berbeda** (beda return type saja **BUKAN** overloading!) |
-| **Access Modifier** | **Sama atau lebih luas** dari parent (misal `protected` → `public` OK; `public` → `private` **ERROR**) | Bebas |
-| **Checked Exception** | Tidak boleh melempar *checked exception* baru atau superclass exception dari parent | Bebas |
+| **Return Type** | **Harus sama** (atau *covariant subtype*) | **Bebas** (sama/beda), tapi beda return type saja **BUKAN** overloading |
+| **Access Modifier** | **Sama atau lebih luas** (`protected` → `public` OK; `public` → `private` **ERROR**) | Bebas |
+| **Checked Exception** | Tidak boleh lebih luas / menambah checked exception baru | Bebas |
 
-### 4.2 Jebakan Method Signature & Constructor Overloading
-- **Method Signature di Java** = **Nama method + daftar tipe parameter** (Return type dan nama variabel parameter **TIDAK** termasuk signature).
-  - `void f(int x)` dan `void f(int y)` → **SAMA (Compile Error)**, karena hanya beda nama variabel.
-  - `void f(int x, String s)` dan `void f(String s, int x)` → **BEDA (Valid Overloading)**, karena urutan tipe berbeda.
-  - `int f(int x)` dan `double f(int x)` → **ILEGAL (Compile Error)**, karena hanya beda return type.
-- **Istilah Penting:**
-  - **Overridden method:** Method asli di parent class.
-  - **Overriding method:** Method pengganti di subclass.
-- **Constructor Overloading:** Satu class dapat memiliki banyak constructor dengan daftar parameter berbeda. Pemanggilan antar constructor dalam class yang sama menggunakan `this(...)` di baris pertama.
+- **Method Signature = Nama method + Daftar tipe parameter** (Return type dan nama variabel parameter **tidak** masuk signature).
+  - `void f(int x)` vs `void f(int y)` → **Sama (Compile Error)**.
+  - `void f(int x, String s)` vs `void f(String s, int x)` → **Beda (Valid Overloading)**.
+- **Istilah:** Method di parent = *overridden method*; method di subclass = *overriding method*.
 
 ---
 
-## Bab 5: Polymorphism, VMI, `instanceof` & Object Casting (`T7`)
-
-### 5.1 Polymorphism & Virtual Method Invocation (VMI)
-- Terjadi ketika referensi bertipe *parent class* menunjuk ke objek *subclass*:
-  ```java
-  Employee emp = new Manager();
-  ```
-  - **Compile-time type** `emp` = `Employee`.
-  - **Runtime type** `emp` = `Manager`.
+## 6. Polymorphism (Konsep & Implementasi)
+- **Definisi:** Kemampuan method yang sama berperilaku berbeda pada class berbeda, atau kemampuan variabel bertipe parent menampung objek subclass (`Employee emp = new Manager();`).
+- **2 Jenis Polymorphism:** **Overload** (*static/compile-time*) dan **Override** (*dynamic/runtime*).
 - **Virtual Method Invocation (VMI) / Dynamic Dispatch:**
-  - Syarat terjadinya VMI: ada **Polymorphism** + **Overriding**.
-  - Saat `emp.info()` dipanggil, meskipun tipe referensinya `Employee`, JVM mengeksekusi method `info()` milik **`Manager`** (sesuai *runtime type*).
-  - **Batasan Compile-Time:** Melalui `emp`, kita hanya bisa mengakses atribut dan method (non-private) yang dideklarasikan di `Employee`. Untuk mengakses fitur khusus `Manager`, diperlukan *downcasting*.
-
-### 5.2 Polymorphic Arguments & Operator `instanceof`
-- **Polymorphic Arguments:** Parameter method bertipe *superclass* (misal `void gajiPeg(Pegawai peg)`) dapat menerima argumen dari semua objek *subclass*-nya (`Manajer`, `Engineer`). Manfaatnya: kode lebih ringkas, efisien, dan *extensible*.
-- **Operator `instanceof`:** Menghasilkan `boolean` untuk mengecek apakah suatu objek merupakan instance dari class/subclass/interface tertentu saat *runtime* sebelum melakukan *downcasting* agar aman dari `ClassCastException`.
-  ```java
-  if (peg instanceof Manajer) {
-      Manajer m = (Manajer) peg; // Downcasting aman
-  }
-  ```
-
-### 5.3 Object Reference Conversion & Casting
-1. **Upcasting (Subclass → Superclass / Class → Interface):** **Implisit / Otomatis** dan selalu aman (legal saat kompilasi maupun runtime).
-   - Contoh: `Citrus c = new Grapefruit();` atau `Squeezable s = new Grapefruit();`
-2. **Downcasting (Superclass → Subclass / Interface → Class):** **Wajib Casting Eksplisit** `(SubClass) obj`.
-   - Tanpa casting eksplisit → **Compile Error**.
-   - Jika casting eksplisit dilakukan namun *runtime type* objek aslinya tidak cocok (misal `Citrus c = new Grapefruit(); Tangelo t = (Tangelo) c;`) → lolos kompilasi, tetapi melempar **`ClassCastException`** saat **runtime**.
-3. **Aturan Konversi Referensi:**
-   - **Interface** hanya bisa dikonversi implisit ke *superinterface*-nya atau `Object`.
-   - **Class** hanya bisa dikonversi implisit ke *superclass*-nya atau *interface* yang diimplementasikannya.
-   - **Array** hanya bisa dikonversi ke `Object`, `Cloneable`, `Serializable`, atau array lain dengan elemen referensi yang kompatibel.
+  - Syarat: **Polymorphism + Overriding**.
+  - Saat `Employee emp = new Manager(); emp.info();`, **compile-time type** adalah `Employee`, tetapi **runtime type** adalah `Manager`, sehingga `info()` milik **`Manager`** yang dijalankan.
+  - **Batasan Compile-Time:** `emp` hanya bisa memanggil atribut/method non-private yang dideklarasikan di `Employee`. Memanggil method khusus `Manager` tanpa downcasting → **Compile Error**.
+- **Polymorphic Arguments:** Parameter method bertipe superclass (misal `void hitungGaji(Pegawai p)`) dapat menerima semua subclass (`Manajer`, `Engineer`) sehingga kode lebih efisien.
+- **Operator `instanceof` & Object Casting:**
+  - **Upcasting (Subclass → Superclass / Class → Interface):** Otomatis (implisit) & selalu aman.
+  - **Downcasting (Superclass → Subclass / Interface → Class):** Wajib eksplisit `(SubClass) obj`. Gunakan `instanceof` sebelum downcasting untuk mencegah **`ClassCastException`** saat runtime.
 
 ---
 
-## Bab 6: Abstract Class, Interface & Inner Class (`T8`)
+## 7. Abstract Class dan Abstract Method
+- **Abstract Class:** Class yang dideklarasikan dengan keyword `abstract` (biasanya memiliki minimal satu abstract method). **TIDAK BISA diinstansiasi** dengan `new` (`new Vehicle()` → **Compile Error**).
+- **Abstract Method:** Method tanpa body (`public abstract double hitungLuas();`). Implementasi body wajib dilakukan di subclass konkret (*concrete class*).
+- **Aturan Penting:**
+  - Jika subclass **tidak mengimplementasikan semua** abstract method parent-nya, maka subclass tersebut **wajib dideklarasikan `abstract`**.
+  - Abstract class **BOLEH memiliki**: atribut biasa, **constructor** (untuk inisialisasi atribut lewat `super()` dari subclass), dan **method konkret** (dengan body).
+  - **Template Method:** Method konkret (non-abstract) di dalam abstract class yang memanggil abstract method milik class tersebut.
 
-### 6.1 Abstract Class vs Interface (Materi Paling Sering Muncul!)
+---
 
-| Karakteristik | Abstract Class | Interface |
+## 8. Interface & Perbedaannya dengan Abstract Class
+- **Interface:** Kontrak perilaku yang diimplementasikan class menggunakan keyword **`implements`**. Tidak bisa diinstansiasi (`new`).
+- **Aturan Otomatis Interface:**
+  - Semua method secara default otomatis **`public abstract`** (tanpa body). *(Saat diimplementasikan di class, wajib tetap `public` — tidak boleh menyempit jadi `default`/`private`!)*
+  - Semua variabel secara otomatis **`public static final`** (konstanta, wajib langsung diinisialisasi).
+- **Pewarisan & Urutan Keyword:**
+  - Satu class boleh `implements` **banyak interface** (`class A implements I1, I2`).
+  - Satu interface boleh `extends` **banyak interface** (`interface I3 extends I1, I2`).
+  - Jika digabung, **`extends` wajib ditulis sebelum `implements`**: `class Pesawat extends Kendaraan implements Terbang, Navigasi`.
+
+| Perbedaan Utama | Abstract Class | Interface |
 |---|---|---|
-| **Keyword Deklarasi** | `abstract class` | `interface` |
-| **Keyword Pewarisan/Implementasi** | Subclass menggunakan `extends` | Class menggunakan `implements`; Sub-interface menggunakan `extends` |
-| **Instansiasi (`new`)** | **Tidak bisa** (`new Vehicle()` → Error) | **Tidak bisa** |
-| **Method** | Bisa punya **method abstrak** (tanpa body) **DAN method konkret** (dengan body, misal *Template Method*) | Secara default semua method otomatis **`public abstract`** (tanpa body) *(catatan: versi dasar/kuliah menekankan method kosong/abstract)* |
-| **Atribut / Variabel** | Boleh punya atribut biasa (`private`, `protected`, `public`, non-final, dll.) | Semua variabel otomatis **`public static final`** (konstanta) |
-| **Constructor** | **Bisa memiliki constructor** (dipanggil lewat `super()` oleh subclass) | **Tidak memiliki constructor** |
-| **Multiple Inheritance** | Class hanya boleh `extends` **1** abstract class | Class boleh `implements` **banyak** interface; Interface boleh `extends` **banyak** interface |
-| **Jika tidak implement semua method** | Subclass **wajib dideklarasikan `abstract`** | Class implementor **wajib dideklarasikan `abstract`** |
+| **Keyword di Class** | `extends` (hanya 1 class) | `implements` (boleh banyak interface) |
+| **Method** | Boleh **abstract & konkret** (dengan body) | Secara default semua **public abstract** |
+| **Atribut** | Bebas (`private`, `protected`, non-final, dll.) | Otomatis **`public static final`** (konstanta) |
+| **Constructor** | **Punya** (dipanggil via `super()`) | **Tidak punya** |
+| **Kapan Dipakai** | Hubungan *is-a* erat yang berbagi state & implementasi dasar | Kontrak kemampuan lintas hierarki (*can-do*, misal `Flyer`, `Comparable`) |
 
-- **Urutan Keyword Gabungan:** `extends` **harus ditulis sebelum** `implements`:
-  ```java
-  public class Airplane extends Vehicle implements Flyer, Sailer { ... }
-  ```
-- **Template Method:** Method *non-abstract* (konkret) di dalam `abstract class` yang memanggil method *abstract* yang implementasinya disediakan oleh subclass.
+---
 
-### 6.2 Inner Class (Nested Class)
-Class yang dideklarasikan di dalam class lain (nama harus berbeda dengan *outer class*). Manfaat: pengelompokan logis (*helper class*), meningkatkan enkapsulasi (inner class bisa akses member `private` outer class), dan kode lebih mudah dirawat.
+## 9. Class Diagram (Struktur, Notasi, Visibility & Konversi ↔ Java)
+- **3 Kompartemen Kotak Class:**
+  1. **Baris 1 (Nama):** Nama Class (cetak *miring/italic* = `abstract class`; `<<Interface>>` di atas nama = `interface`).
+  2. **Baris 2 (Atribut):** `[visibility] namaAtribut: TipeData` (contoh: `- saldo: double`).
+  3. **Baris 3 (Method):** `[visibility] namaMethod(param: Tipe): ReturnType` (contoh: `+ withdraw(jumlah: double): boolean`).
+- **Notasi Khusus UML ↔ Java:**
 
-| Jenis Inner Class | Posisi Deklarasi | Aturan Access Modifier | Cara Instansiasi / Catatan Penting |
+| Notasi UML | Makna di Source Code Java | Contoh UML → Java |
+|---|---|---|
+| `+` / `-` / `#` / `~` | `public` / `private` / `protected` / `default` | `- nama: String` → `private String nama;` |
+| *Cetak Miring (Italic)* | `abstract` (class atau method) | *`+ hitung(): double`* → `public abstract double hitung();` |
+| <u>Garis Bawah (Underline)</u> | `static` (atribut atau method) | <u>`+ count: int`</u> → `public static int count;` |
+| `HURUF_KAPITAL` + <u>underline</u> | `static final` (konstanta) | <u>`+ DB_NAME: String`</u> → `public static final String DB_NAME = ...;` |
+| Nama method = Nama class (tanpa return type) | **Constructor** | `+ User(name: String)` → `public User(String name) { ... }` |
+| `<<Interface>>` | `public interface Nama { ... }` | Method otomatis `public abstract`, atribut `public static final` |
+
+---
+
+## 10. Class Relationship & Multiplicity
+
+### 10.1 Enam (6) Relasi Resmi UML Class Diagram & Pemetaan Kode Java
+*(Hanya 6 ini yang resmi — istilah seperti Interfensi, Reduksi, Transisi, Spesifikasi adalah pengecoh!)*
+
+| Relasi | Simbol Panah UML | Makna | Ciri Khas di Kode Java (Modul PENS) |
 |---|---|---|---|
-| **1. Non-Static Inner Class** | Di dalam body Outer Class | Boleh `public`, `protected`, `private`, `default`, `abstract`, `final` | Butuh instance Outer: `Outer.Inner i = new Outer().new Inner();`. Tidak boleh punya static member kecuali `static final`. Akses outer: `Outer.this.field`. Hasil kompilasi: `Outer$Inner.class`. |
-| **2. Static Inner Class** (*Static Nested Class*) | Di dalam body Outer Class dengan keyword `static` | Boleh `public`, `protected`, `private`, `default` | **Tidak butuh** objek Outer: `Outer.Inner i = new Outer.Inner();`. Boleh memiliki member `static`. Akses static member: `Outer.Inner.var`. |
-| **3. Local Inner Class** | Di dalam body **method** | **Tidak boleh** punya access modifier (`public`/`private`/`protected`/`static`). Hanya boleh `final` / `abstract`. | Hanya bisa diinstansiasi di dalam method itu. Hanya bisa akses variabel lokal/parameter yang `final` (*effectively final*). Kompilasi: `Outer$1$Local.class`. |
-| **4. Anonymous Inner Class** | Di dalam method/ekspresi **tanpa nama class** | **Tidak boleh** punya modifier | **Tidak punya constructor**. Boleh `extends` class atau `implements` 1 interface. Tidak boleh menambah method baru/overload yang dipanggil dari luar. Umum untuk *event listener* (`new ActionListener() { ... }`). |
+| **1. Association** | Garis lurus solid (`───>` / `───`) | *knows-a* | Class B menjadi **atribut global** di A, tetapi A **TIDAK melakukan `new B()`** (di-*inject* dari luar lewat setter/parameter). |
+| **2. Dependency** | Garis putus-putus + panah terbuka (`- - >`) | *uses-a / depends-on* (sementara) | Class B hanya jadi **parameter atau variabel lokal method** di A, **TIDAK ada `new B()`** di A. |
+| **3. Aggregation** | Garis solid + **wajik kosong/putih** di pemilik (`◇───`) | ***has-a*** (lemah; bagian bisa hidup terpisah) | **V1:** B atribut global di A, diinstansiasi (`new B()`) di dalam **method biasa** (bukan constructor). **V2:** `new B()` di variabel lokal method. |
+| **4. Composition** | Garis solid + **wajik penuh/hitam** di pemilik (`◆───`) | *owns-a / part-of* (kuat; lifecycle terikat penuh) | B adalah **atribut global** di A **DAN langsung `new B()`** di deklarasi atribut atau di dalam **Constructor** A. (Contoh: `FrameRegister` ◆── `Button`, `TextField`). |
+| **5. Generalization / Inheritance** | Garis solid + panah segitiga putih (`───▷`) | ***is-a*** (pewarisan) | `class Child extends Parent` |
+| **6. Realization** | Garis putus-putus + panah segitiga putih (`- - ▷`) | *implements* | `class Impl implements MyInterface` |
 
----
+### 10.2 Multiplicity (Kardinalitas) & Representasinya di Kode Java
+**Multiplicity** menunjukkan **berapa banyak instance (objek)** dari satu class yang dapat terhubung ke **satu objek** class lain pada sebuah relasi (*Association / Aggregation / Composition*).
 
-## Bab 7: UML Class Diagram, 6 Relasi & Coupling (`T9-10`, `T12` / Post-Test)
+| Notasi Multiplicity | Arti | Representasi Umum di Kode Java |
+|---|---|---|
+| **`1`** (atau `1..1`) | **Tepat satu** (wajib ada 1) | Atribut objek tunggal (diinisialisasi, tidak null): `private KepalaSekolah kepsek;` |
+| **`0..1`** | **Nol atau satu** (opsional, maksimal 1) | Atribut objek tunggal (boleh `null`): `private KartuMember kartu;` |
+| **`0..*`** atau **`*`** | **Nol atau banyak** (tidak terbatas, boleh kosong) | Koleksi / Array: `private List<Mahasiswa> daftarMhs;` atau `Mahasiswa[] daftarMhs;` |
+| **`1..*`** | **Minimal satu sampai banyak** (wajib ≥ 1) | Koleksi / Array yang wajib terisi min. 1 elemen: `private List<ItemPesanan> items;` |
+| **`m..n`** (mis. `1..5`, `2..4`) | **Minimal `m`, maksimal `n`** | Koleksi / Array dengan validasi batas jumlah (misal `max = 5` atau `new Roda[4]`) |
 
-### 7.1 Struktur & Notasi Class Diagram
-Sebuah kotak class terdiri dari **3 baris/kompartemen**:
-1. **Baris 1:** Nama Class (atau `<<Interface>>` di atas nama interface; nama *italic* untuk `abstract class`).
-2. **Baris 2:** Daftar Atribut (`visibility nama: TipeData`).
-3. **Baris 3:** Daftar Method (`visibility namaMethod(param: Tipe): ReturnType`).
+- **Cara Membaca Multiplicity (Jangan Terbalik!):**
+  - `Dosen [1] ────── [0..*] Mahasiswa`
+  - Baca dari kiri ke kanan: **1 objek `Dosen`** dapat membimbing **0 atau banyak (`0..*`) objek `Mahasiswa`**.
+  - Baca dari kanan ke kiri: **1 objek `Mahasiswa`** dibimbing oleh **tepat 1 (`1`) objek `Dosen`**.
+  - Di kode Java: `class Dosen` punya `List<Mahasiswa>`, sedangkan `class Mahasiswa` punya atribut tunggal `Dosen dosenWali;`.
 
-**Notasi Khusus UML yang Sering Diujikan:**
-- **Visibility:** `+` (`public`), `-` (`private`), `#` (`protected`), `~` (`default`).
-- **Teks Miring (*Italic*):** Menandakan **abstract** (abstract class atau abstract method). Teks tegak = *concrete*.
-- **Teks Bergaris Bawah (*Underline*):** Menandakan **`static`**.
-- **HURUF KAPITAL + UNDERSCORE (`DB_NAME`):** Menandakan konstanta **`final`** (`static final`).
-
-### 7.2 Enam (6) Relasi Resmi Class Diagram & Pemetaannya ke Kode Java
-
-> **Waspada Soal Checkbox Post-Test!** 6 relasi yang sah pada UML Class Diagram hanyalah: **Association, Aggregation, Composition, Dependency, Generalization (Inheritance), dan Realization**. *(Istilah seperti Interfensi, Abstraksi, Reduksi, Spesifikasi, Transisi adalah pengecoh!)*
-
-| No | Nama Relasi | Simbol Panah UML | Makna / Kata Hubung | Ciri Khas di Kode Java (Versi Modul PENS) |
-|---|---|---|---|---|
-| 1 | **Association** | Garis lurus solid (`───>` atau `───`) | *knows-a* / *uses-a* | Class B menjadi **atribut global** di Class A, tetapi Class A **TIDAK melakukan `new B()`** (objek B diinstansiasi di luar dan di-*inject* lewat setter/parameter). |
-| 2 | **Generalization / Inheritance** | Garis solid + panah segitiga putih kosong (`───▷`) | ***is-a*** (pewarisan) | `class Child extends Parent` |
-| 3 | **Realization** | Garis putus-putus + panah segitiga putih kosong (`- - ▷`) | *implements* | `class UserController implements IDataManager` |
-| 4 | **Dependency** | Garis putus-putus + panah terbuka (`- - >`) | *depends-on* (sementara) | Class B **hanya muncul sebagai parameter/variabel lokal method** di Class A, dan **TIDAK ada `new B()`** di Class A. |
-| 5 | **Aggregation** | Garis solid + wajik putih/kosong di sisi pemilik (`◇───`) | ***has-a*** (kepemilikan lemah; bagian bisa hidup terpisah) | **Versi 1:** B adalah atribut global di A dan diinstansiasi (`new B()`) di dalam method biasa (bukan constructor). **Versi 2:** B dibuat dengan `new B()` sebagai variabel lokal di dalam method A. |
-| 6 | **Composition** | Garis solid + wajik hitam/penuh di sisi pemilik (`◆───`) | *part-of / owns-a* (kepemilikan kuat; lifecycle terikat erat) | Class B adalah **atribut global** di Class A **DAN langsung diinstansiasi (`new B()`)** saat deklarasi atribut **atau di dalam Constructor** Class A. Contoh: `FrameRegister` ◆── `TextField`, `Button` (jika Frame hancur, komponen UI ikut hancur). |
-
-### 7.3 Metrik Coupling: Fan-In & Fan-Out (Muncul di Post-Test!)
-- **Coupling:** Tingkat ketergantungan antar class. Desain OOP yang baik menganut **Low Coupling** (ketergantungan rendah) dan **High Cohesion** (fokus tugas tinggi dalam satu class).
-- **Fan-Out (Efferent Coupling / Ketergantungan Keluar):**
-  - **Jumlah class/interface lain yang digunakan/dirujuk/bergantung KELUAR oleh sebuah class X** (jumlah panah/relasi yang **keluar** dari Class X menuju class/interface lain, misal `X` extends `A`, `X` uses `B` → Fan-Out `X` = 2).
-  - Fan-Out terlalu tinggi menandakan class terlalu bergantung pada banyak class lain (sulit dirawat/rapuh terhadap perubahan).
-- **Fan-In (Afferent Coupling / Ketergantungan Masuk):**
-  - **Jumlah class lain yang bergantung/merujuk MASUK ke sebuah class X** (jumlah panah/relasi yang **mengarah masuk** ke Class X).
-
----
-
-## Bab 8: Dasar Bahasa Java, Tipe Data, Operator & Flow Control (`T16 Pelengkap`)
-
-### 8.1 Identifier, Keywords, Tipe Primitif & Konversi
-- **Aturan Identifier:** Hanya boleh diawali huruf Unicode, underscore (`_`), atau tanda dolar (`$`). Tidak boleh diawali angka, tidak boleh ada spasi, *case-sensitive*, dan tidak boleh sama dengan *reserved keyword*.
-- **Reserved Keywords:** Semua huruf kecil. Ada 2 keyword yang dicadangkan namun **tidak digunakan** di Java: **`const`** dan **`goto`**.
-- **8 Tipe Data Primitif:**
-  - Logical: `boolean` (1 bit efektif: `true`/`false`)
-  - Textual: `char` (16-bit Unicode)
-  - Integral: `byte` (8-bit: -128..127), `short` (16-bit), `int` (32-bit), `long` (64-bit, akhiran `L`)
-  - Floating-point: `float` (32-bit, akhiran `F`), `double` (64-bit, default literal desimal)
-- **Underscore (`_`) pada Literal Numerik (Java 7+):** Hanya boleh diletakkan **di antara digit** (`1_000_000`, `0xFF_EC`). **Ilegal** di awal/akhir angka (`_52`, `52_`), bersebelahan dengan titik desimal (`3_.14`), sebelum sufiks `L`/`F` (`99_L`), atau di tengah prefix `0x` (`0_x52`).
-- **Primitive Conversion:**
-  - **`boolean` TIDAK bisa dikonversi** ke tipe primitif lain.
-  - **Widening (Promotion — Otomatis):** `byte` → `short` → `int` → `long` → `float` → `double` (dan `char` → `int`).
-  - **Narrowing (Casting — Eksplisit):** Mengubah ke tipe lebih kecil, wajib `(tipe)` (berisiko kehilangan presisi/nilai).
-  - **Arithmetic Promotion:** Jika ada operan `double` → semua ke `double`; else jika `float` → `float`; else jika `long` → `long`; selain itu (`byte`/`short`/`char`) otomatis dipromosikan ke **`int`**.
-
-### 8.2 Operator Penting
-- **Short-Circuit Logical (`&&`, `||`) vs Bitwise/Logical (`&`, `|`):**
-  - `&&` dan `||`: Hanya untuk operan `boolean`; **operan kanan hanya dievaluasi jika diperlukan** (*short-circuit*).
-  - `&` dan `|`: Bisa untuk `boolean` maupun numerik (bitwise); **selalu mengevaluasi kedua sisi** (kiri dan kanan).
-- **Ternary Operator:** `kondisi ? nilaiJikaTrue : nilaiJikaFalse` (pengganti `if-else` ringkas).
-- **Bit Shift:** `<<` (*left shift*), `>>` (*signed right shift*, mempertahankan bit tanda), `>>>` (*unsigned right shift*, selalu mengisi `0` dari kiri).
-
-### 8.3 Flow Control & Looping
-- **`if (ekspresi)`:** Wajib bertipe **`boolean`**. `if (x)` dengan `x` bertipe `int` adalah **Compile Error** di Java (harus `if (x != 0)`).
-- **`switch (ekspresi)`:** Mendukung `byte`, `short`, `char`, `int`, `enum`, dan **`String`** (sejak Java SE 7). **Tidak mendukung** `long`, `float`, `double`, atau `boolean`. Blok `default` setara dengan `else`.
-- **`while` vs `do-while`:**
-  - `while`: Cek kondisi di awal (bisa dieksekusi **0 kali** jika kondisi awal `false`).
-  - `do-while`: Cek kondisi di akhir (pasti dieksekusi **minimal 1 kali**).
-- **`for` & Enhanced `for-each`:** `for (int item : numbers)` untuk iterasi array/collection; `for` klasik mendukung koma untuk multi-variabel (`for (i=0, j=0; ...; i++, j++)`).
-- **`break` vs `continue` (+ `label`):**
-  - `break`: Menghentikan dan keluar dari loop/`switch` (atau keluar ke blok bertanda `label`).
-  - `continue`: Melewati sisa iterasi saat ini dan lanjut ke iterasi berikutnya (atau ke loop bertanda `label`).
-
----
-
-## Bab 9: `String`, `StringBuffer` & `StringBuilder` (`T16 Pelengkap`)
-
-### 9.1 Perbandingan Utama
-| Kelas | Sifat Mutabilitas | Thread-Safety (*Synchronized*) | Karakteristik / Kegunaan |
-|---|---|---|---|
-| **`String`** | **Immutable** (isi tidak bisa diubah; setiap modifikasi membuat objek baru) | Aman (*immutable*) | Menggunakan **String Literal Pool** untuk efisiensi memori literal. |
-| **`StringBuffer`** | **Mutable** (isi & panjang berubah dinamis di objek yang sama) | **Synchronized** (aman untuk *multithreading*) | Lebih hemat memori dibanding `String` saat sering konkatenasi, aman untuk multi-thread. |
-| **`StringBuilder`** | **Mutable** | **Non-synchronized** (tidak aman untuk *multithreading*) | **Paling cepat** untuk manipulasi string di *single-thread*. |
-
-### 9.2 String Pool & Perbandingan String (Jebakan Klasik!)
-- `String s1 = "PENS"; String s2 = "PENS";` → Keduanya menunjuk objek yang sama di **String Pool**, sehingga `s1 == s2` adalah **`true`** dan `s1.equals(s2)` adalah **`true`**.
-- `String s1 = new String("PENS"); String s2 = new String("PENS");` → `new` memaksa pembuatan 2 objek baru di heap, sehingga **`s1 == s2` adalah `false`**, sedangkan **`s1.equals(s2)` adalah `true`**.
-- **Kesimpulan:** `==` membandingkan **alamat memori/referensi**; `.equals()` membandingkan **isi/nilai** (*case-sensitive*); `.equalsIgnoreCase()` membandingkan isi tanpa peduli huruf besar/kecil.
-- **Method `String` penting:** `charAt(i)`, `length()`, `substring(start)`, `indexOf(ch)`, `lastIndexOf(ch)`, `startsWith()`, `endsWith()`, `toLowerCase()`, `trim()` (hapus spasi tepi), `replace(old, new)`, `concat()`.
-
----
-
-## Bab 10: Exception Handling (`T16 Pelengkap`)
-
-### 10.1 Hierarki & Kategori Exception
-Root hierarki adalah **`java.lang.Throwable`**, terbagi menjadi 2 cabang utama:
-1. **`Error`:** Kesalahan fatal/berat (*severe problem*) di level JVM yang sulit/tidak bisa di-*recover* (contoh: `OutOfMemoryError`).
-2. **`Exception`:** Kesalahan ringan (*mild error*) yang dapat ditangani program:
-   - **`RuntimeException` (*Unchecked Exception*):** Kesalahan desain/logika program; tidak wajib ditangani saat kompilasi.
-     - `ArithmeticException`: Pembagian integer dengan nol (`12 / 0`).
-     - `NullPointerException`: Mengakses atribut/method dari referensi `null`.
-     - `ArrayIndexOutOfBoundsException`: Akses indeks array di luar batas.
-     - `NegativeArraySizeException`: Membuat array berukuran negatif.
-   - **Checked Exception (*Other Exception*):** Kesalahan lingkungan (misal `IOException`, `FileNotFoundException`, `EOFException`, `MalformedURLException`, `SQLException`); **wajib** ditangani dengan `try-catch` atau dideklarasikan dengan `throws`.
-
-### 10.2 Mekanisme `try`, `catch`, `finally`, `throw` & `throws`
-- **`try`:** Membungkus kode yang berpotensi menimbulkan exception.
-- **`catch`:** Menangkap dan menangani tipe exception tertentu (satu `try` boleh memiliki banyak `catch`).
-- **`finally`:** Blok yang **SELALU dieksekusi**, baik terjadi exception maupun tidak terjadi exception.
-- **`throw` vs `throws`:**
-  - `throw`: Digunakan **di dalam body method** untuk melempar satu objek exception secara eksplisit (`throw new EOFException();`).
-  - `throws`: Digunakan **pada deklarasi (header) method** untuk meneruskan/mendeklarasikan bahwa method tersebut dapat melempar satu atau lebih *checked exception* ke pemanggilnya.
-- **Method Warisan `Throwable`:** `getMessage()` (ambil pesan error) dan `printStackTrace()` (cetak jejak error ke *error stream*).
-- **Custom Exception:** Dibuat dengan cara `class NamaException extends Exception`.
-- **Aturan Overriding & Exception:** Overriding method hanya boleh melempar exception yang **sama, subclass-nya, atau lebih sedikit** (bahkan tidak melempar sama sekali) dibanding *overridden method*; **dilarang** menambah *checked exception* baru atau *superclass*-nya.
-
----
-
-## Bab 11: Java Collections API (`T16 Pelengkap`)
-
-### 11.1 Perbedaan 4 Interface Utama Collections Framework
-| Interface | Urutan (*Order*) | Duplikat | Implementasi Utama |
-|---|---|---|---|
-| **`Collection`** | Tidak dijamin (*no particular order*) | Menerima duplikat | Superinterface untuk `List` & `Set` (`add`, `remove`, `size`, `isEmpty`, `contains`, `clear`, `retainAll`) |
-| **`List`** | **Terurut** (*ordered* sesuai urutan masuk/indeks) | **Menerima duplikat** | `ArrayList` (*unsynchronized*), `Vector` (*synchronized*), `LinkedList`, `Stack` |
-| **`Set`** | **Tidak terurut** (*unordered*, kecuali `SortedSet`/`TreeSet` → *ascending*) | **Menolak duplikat** (elemen unik) | `HashSet` (berbasis *hashing* / `hashCode()`, akses konstan `O(1)`), `TreeSet` (*sorted*) |
-| **`Map`** *(bukan subinterface `Collection`)* | Tidak terurut (kecuali `SortedMap`/`TreeMap` → *sorted by key*) | **Key unik** (tolak duplikat key); **Value boleh duplikat** | `HashMap` (*unsynchronized*, boleh `null`), `Hashtable` (*synchronized*), `TreeMap` (*sorted*, key **tidak boleh `null`**), `LinkedHashMap` |
-
-### 11.2 Mengambil Elemen (Retrieval / Iterasi)
-- **`Iterator`:** Iterasi **satu arah (*forward* / sequential)** untuk semua `Collection` (`hasNext()`, `next()`, `remove()`). Pada `Set` hasilnya *non-deterministic*, pada `List` berurutan *forward*.
-- **`ListIterator`:** Subinterface `Iterator` khusus `List`. Mendukung iterasi **dua arah (*forward* & *backward*)** memakai `next()` dan `previous()`, serta dapat memodifikasi isi list.
-- **`Enumeration`:** Variasi lama (*legacy*, misal pada `Vector`/`Hashtable`) yang juga **satu arah**, menggunakan `hasMoreElements()` dan `nextElement()`.
+### 10.3 Bonus Metrik Coupling (Sering Keluar di Post-Test)
+- **Fan-Out:** Jumlah class/interface lain yang dirujuk **keluar** oleh suatu class (panah keluar).
+- **Fan-In:** Jumlah class lain yang bergantung **masuk** ke suatu class (panah masuk).

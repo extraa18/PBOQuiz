@@ -1,22 +1,22 @@
 [
   {
     "id": 1,
-    "topic": "Dasar OOP & Constructor",
+    "topic": "1. OOP Fundamental",
     "type": "single",
-    "question": "Pilar PBO yang berfokus menyembunyikan detail implementasi internal dan hanya menampilkan fungsionalitas penting kepada pengguna adalah...",
+    "question": "Dalam konsep dasar OOP, Class berperan sebagai blueprint/template, sedangkan wujud nyata hasil instansiasi Class yang memiliki state (atribut) dan behavior (method) disebut...",
     "options": [
-      "Encapsulation",
-      "Abstraction",
-      "Inheritance",
-      "Polymorphism",
-      "Instantiation"
+      "Package",
+      "Object (Instance)",
+      "Interface",
+      "Constructor",
+      "Modifier"
     ],
-    "correct_answer": "Abstraction",
-    "explanation": "Abstraction bertujuan menyembunyikan kompleksitas detail implementasi (misalnya lewat abstract class atau interface). Sementara Encapsulation fokus pada membungkus dan melindungi atribut dari akses langsung luar class."
+    "correct_answer": "Object (Instance)",
+    "explanation": "Class adalah prototipe/blueprint umum yang mendefinisikan atribut dan method, sedangkan Object (instance) adalah entitas nyata hasil instansiasi class menggunakan operator new."
   },
   {
     "id": 2,
-    "topic": "Dasar OOP & Constructor",
+    "topic": "1. OOP Fundamental",
     "type": "single",
     "question": "Manakah sintaks pendeklarasian dan instansiasi objek bernama 'avanza' dari class 'Mobil' yang benar di Java?",
     "options": [
@@ -27,59 +27,13 @@
       "avanza Mobil = new Mobil();"
     ],
     "correct_answer": "Mobil avanza = new Mobil();",
-    "explanation": "Pola instansiasi objek di Java adalah: NamaClass namaObjek = new NamaClass();. Operator new dipanggil bersama constructor class (Mobil()), bukan nama objek."
+    "explanation": "Sintaks instansiasi objek di Java adalah: NamaClass namaObjek = new NamaClass();. Operator new berfungsi mengalokasikan memori dan memanggil constructor milik class Mobil."
   },
   {
     "id": 3,
-    "topic": "Dasar OOP & Constructor",
+    "topic": "1. OOP Fundamental",
     "type": "single",
-    "question": "Berikut ini merupakan karakteristik dari Constructor pada Java, KECUALI...",
-    "options": [
-      "Memiliki nama yang persis sama dengan nama class-nya",
-      "Tidak memiliki return type, termasuk void",
-      "Otomatis dijalankan pertama kali saat instansiasi objek dengan operator new",
-      "Wajib menuliskan return type void jika tidak mengembalikan nilai",
-      "Dapat memiliki 0, 1, atau lebih parameter (constructor overloading)"
-    ],
-    "correct_answer": "Wajib menuliskan return type void jika tidak mengembalikan nilai",
-    "explanation": "Constructor sama sekali tidak boleh memiliki return type, bahkan void sekalipun. Jika diberi void, Java akan menganggapnya sebagai method biasa, bukan constructor."
-  },
-  {
-    "id": 4,
-    "topic": "Dasar OOP & Constructor",
-    "type": "single",
-    "question": "Perhatikan potongan kode berikut. Apa yang terjadi saat baris pada method main() dikompilasi?",
-    "code_snippet": "public class Mahasiswa {\n    String nama;\n    public Mahasiswa(String nama) {\n        this.nama = nama;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Mahasiswa m = new Mahasiswa();\n    }\n}",
-    "options": [
-      "Berhasil dikompilasi dan m.nama bernilai null",
-      "Berhasil dikompilasi karena Java selalu menyediakan default constructor",
-      "Compile error karena default constructor otomatis hilang saat constructor eksplisit dibuat",
-      "Runtime error (NullPointerException) saat objek dibuat",
-      "Berhasil dikompilasi dan m.nama bernilai string kosong \"\""
-    ],
-    "correct_answer": "Compile error karena default constructor otomatis hilang saat constructor eksplisit dibuat",
-    "explanation": "Kompiler Java hanya membuatkan default constructor (tanpa parameter) jika tidak ada constructor eksplisit yang didefinisikan. Begitu Mahasiswa(String nama) ditulis, pemanggilan new Mahasiswa() tanpa argumen akan menyebabkan compile error."
-  },
-  {
-    "id": 5,
-    "topic": "Dasar OOP & Constructor",
-    "type": "single",
-    "question": "Menurut Java Naming Convention, standar penulisan untuk nama Class/Interface, nama Method/Variabel, dan nama Konstanta secara berurutan adalah...",
-    "options": [
-      "Camel Case, Pascal Case, Snake Case",
-      "Pascal Case, Camel Case, All Caps (Screaming Snake Case)",
-      "Snake Case, Camel Case, Pascal Case",
-      "Pascal Case, Studly Caps, Train Case",
-      "Camel Case, Snake Case, All Caps"
-    ],
-    "correct_answer": "Pascal Case, Camel Case, All Caps (Screaming Snake Case)",
-    "explanation": "Dalam Java Naming Convention: Class & Interface memakai Pascal Case (contoh: LoginForm), Method & Variabel memakai Camel Case (contoh: hitungLuas), dan Konstanta (static final) memakai All Caps dipisah underscore (contoh: MAX_VALUE)."
-  },
-  {
-    "id": 6,
-    "topic": "Dasar OOP & Constructor",
-    "type": "single",
-    "question": "Perhatikan potongan kode berikut. Berapakah nilai d1.hari yang ditampilkan ke layar?",
+    "question": "Perhatikan potongan kode berikut. Berapakah nilai d1.hari yang dicetak ke layar?",
     "code_snippet": "class Tanggal {\n    int hari;\n    Tanggal(int h) { this.hari = h; }\n}\n\npublic class Uji {\n    public static void main(String[] args) {\n        Tanggal d1 = new Tanggal(10);\n        Tanggal d2 = d1;\n        d2.hari = 25;\n        System.out.println(d1.hari);\n    }\n}",
     "options": [
       "10",
@@ -89,13 +43,13 @@
       "Compile error"
     ],
     "correct_answer": "25",
-    "explanation": "Variabel objek bertipe reference type. Perintah Tanggal d2 = d1; menyalin referensi alamat memori (bukan mengkloning objek), sehingga d1 dan d2 menunjuk ke objek yang sama. Mengubah d2.hari otomatis mengubah d1.hari menjadi 25."
+    "explanation": "Objek adalah reference type. Perintah Tanggal d2 = d1; menyalin alamat referensi memori yang sama (bukan menyalin objek), sehingga mengubah d2.hari otomatis mengubah d1.hari menjadi 25."
   },
   {
-    "id": 7,
-    "topic": "Dasar OOP & Constructor",
+    "id": 4,
+    "topic": "1. OOP Fundamental",
     "type": "single",
-    "question": "Faktor utama yang membedakan antara function dan procedure pada konsep pemrograman adalah...",
+    "question": "Faktor utama yang membedakan antara function dan procedure (method void vs non-void) dalam pemrograman adalah...",
     "options": [
       "Jumlah parameter yang diterima",
       "Access modifier yang digunakan",
@@ -104,13 +58,43 @@
       "Kemampuan untuk di-overload"
     ],
     "correct_answer": "Return value (nilai kembalian)",
-    "explanation": "Function mengembalikan nilai (memiliki tipe data return dan statement return), sedangkan procedure hanya menjalankan serangkaian instruksi tanpa mengembalikan nilai (bertipe void)."
+    "explanation": "Function mengembalikan nilai tertentu (memiliki return type non-void dan statement return), sedangkan procedure hanya mengeksekusi perintah tanpa mengembalikan nilai (bertipe void)."
   },
   {
-    "id": 8,
-    "topic": "Enkapsulasi & Access Modifier",
+    "id": 5,
+    "topic": "1. OOP Fundamental",
     "type": "single",
-    "question": "Perhatikan deklarasi atribut berikut di dalam sebuah class Java:\n\nString alamat;\n\nApakah access modifier yang dimiliki atribut 'alamat' tersebut?",
+    "question": "Menurut Java Naming Convention, standar penulisan untuk nama Class/Interface, nama Method/Atribut, dan nama Konstanta secara berurutan adalah...",
+    "options": [
+      "Camel Case, Pascal Case, Snake Case",
+      "Pascal Case, Camel Case, All Caps (Screaming Snake Case)",
+      "Snake Case, Camel Case, Pascal Case",
+      "Pascal Case, Studly Caps, Train Case",
+      "Camel Case, Snake Case, All Caps"
+    ],
+    "correct_answer": "Pascal Case, Camel Case, All Caps (Screaming Snake Case)",
+    "explanation": "Standar Java: Class & Interface memakai Pascal Case (LoginForm), Method & Variabel memakai Camel Case (hitungLuas), dan Konstanta (static final) memakai All Caps dipisah underscore (MAX_VALUE)."
+  },
+  {
+    "id": 6,
+    "topic": "2. Encapsulation & Modifier",
+    "type": "single",
+    "question": "Konsep OOP yang bertujuan membungkus data dan melindungi atribut sebuah class agar tidak dapat diakses secara langsung dari luar class disebut...",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Encapsulation",
+      "Abstraction",
+      "Realization"
+    ],
+    "correct_answer": "Encapsulation",
+    "explanation": "Encapsulation menyembunyikan/melindungi atribut class menggunakan modifier private dan hanya membuka akses baca/tulis yang terkontrol melalui method public getter dan setter."
+  },
+  {
+    "id": 7,
+    "topic": "2. Encapsulation & Modifier",
+    "type": "single",
+    "question": "Perhatikan deklarasi atribut berikut di dalam sebuah class Java:\n\nint umur;\n\nApakah access modifier yang dimiliki atribut 'umur' tersebut?",
     "options": [
       "public",
       "private",
@@ -118,93 +102,94 @@
       "Pilihan tidak ada yang benar"
     ],
     "correct_answer": "Pilihan tidak ada yang benar",
-    "explanation": "Atribut yang dideklarasikan tanpa menuliskan modifier apa pun secara otomatis mendapat akses 'default' (package-private). Karena opsi 'default' tidak tersedia pada pilihan, jawaban yang tepat adalah 'Pilihan tidak ada yang benar'."
+    "explanation": "Atribut tanpa modifier secara otomatis memiliki akses 'default' (package-private). Karena opsi 'default' tidak ada pada pilihan, jawaban yang tepat adalah 'Pilihan tidak ada yang benar'."
   },
   {
-    "id": 9,
-    "topic": "Enkapsulasi & Access Modifier",
+    "id": 8,
+    "topic": "2. Encapsulation & Modifier",
     "type": "single",
-    "question": "Access modifier yang memungkinkan atribut atau method diakses oleh class yang sama, semua class dalam satu package, serta subclass yang berada di package berbeda adalah...",
+    "question": "Access modifier yang memberikan izin akses kepada class itu sendiri, semua class dalam package yang sama, serta subclass yang berada di package berbeda adalah...",
     "options": [
       "private",
       "default",
       "protected",
       "public",
-      "static"
+      "final"
     ],
     "correct_answer": "protected",
-    "explanation": "Modifier protected memberikan akses ke class sendiri, seluruh class di package yang sama, dan subclass di package berbeda (tetapi tidak bisa diakses oleh non-subclass di package berbeda)."
+    "explanation": "Modifier protected dapat diakses oleh class yang sama, seluruh class dalam satu package, dan subclass di package berbeda (tetapi tidak bisa diakses oleh non-subclass di package berbeda)."
   },
   {
-    "id": 10,
-    "topic": "Enkapsulasi & Access Modifier",
+    "id": 9,
+    "topic": "2. Encapsulation & Modifier",
     "type": "multiple",
-    "question": "Pilih SEMUA deklarasi atribut/method di dalam class Java yang LEGAL (valid secara sintaks kompilasi)!",
+    "question": "Pilih SEMUA deklarasi atribut atau method di dalam class Java yang LEGAL (valid secara kompilasi)!",
     "options": [
       "private double saldo;",
       "default int umur;",
       "protected String getNama() { return \"A\"; }",
       "public protected int nilai;",
       "int jumlahBarang;",
-      "public static final double PI = 3.14;"
+      "public void setSaldo(double s) { this.saldo = s; }"
     ],
     "correct_answer": [
       "private double saldo;",
       "protected String getNama() { return \"A\"; }",
       "int jumlahBarang;",
-      "public static final double PI = 3.14;"
+      "public void setSaldo(double s) { this.saldo = s; }"
     ],
-    "explanation": "'default' bukan keyword access modifier pada atribut/method class (ilegal), dan satu member tidak boleh memiliki lebih dari satu access modifier seperti 'public protected' (ilegal). Tanpa modifier (int jumlahBarang;) adalah legal untuk akses default."
+    "explanation": "'default' bukan keyword access modifier pada atribut/method class (ilegal), dan satu member tidak boleh menggabungkan dua access modifier seperti 'public protected' (ilegal). Tanpa modifier (int jumlahBarang;) adalah legal untuk akses default."
   },
   {
-    "id": 11,
-    "topic": "Enkapsulasi & Access Modifier",
+    "id": 10,
+    "topic": "2. Encapsulation & Modifier",
     "type": "single",
-    "question": "Dalam penerapan enkapsulasi yang baik, atribut class disembunyikan dengan modifier private. Bagaimana cara yang tepat agar class lain dapat membaca atau mengubah nilai atribut tersebut secara terkontrol?",
-    "options": [
-      "Mengakses langsung menggunakan keyword super",
-      "Mengubah class menjadi abstract",
-      "Menyediakan method public getter dan setter",
-      "Memanggil constructor secara langsung setiap kali dibutuhkan",
-      "Menambahkan modifier default pada atribut"
-    ],
-    "correct_answer": "Menyediakan method public getter dan setter",
-    "explanation": "Enkapsulasi melindungi data menggunakan private attribute dan membuka akses baca/tulis secara terkontrol melalui method public getter (get...) dan setter (set...)."
-  },
-  {
-    "id": 12,
-    "topic": "Enkapsulasi & Access Modifier",
-    "type": "single",
-    "question": "Perhatikan dua file dalam package yang berbeda berikut. Apa hasil kompilasi dari class DownhillSki?",
+    "question": "Perhatikan dua class pada package berbeda berikut. Apa yang terjadi saat class DownhillSki dikompilasi?",
     "code_snippet": "// File 1\npackage sportinggoods;\npublic class Ski {\n    void applyWax() { System.out.println(\"Waxing\"); }\n}\n\n// File 2\npackage differentpackage;\nimport sportinggoods.Ski;\npublic class DownhillSki extends Ski {\n    void tuneup() {\n        applyWax();\n    }\n}",
     "options": [
       "Berhasil dikompilasi karena DownhillSki adalah subclass dari Ski",
-      "Compile error karena applyWax() bermodifier default sehingga tidak dapat diakses dari package berbeda meski oleh subclass",
+      "Compile error karena applyWax() bermodifier default sehingga tidak bisa diakses oleh subclass dari package berbeda",
       "Berhasil dikompilasi karena class Ski bersifat public",
       "Runtime error saat method tuneup() dipanggil",
-      "Compile error karena import sportinggoods.Ski salah"
+      "Compile error karena method tuneup() tidak bermodifier public"
     ],
-    "correct_answer": "Compile error karena applyWax() bermodifier default sehingga tidak dapat diakses dari package berbeda meski oleh subclass",
-    "explanation": "Method applyWax() tidak memiliki access modifier sehingga bersifat default (package-private). Member default hanya bisa diakses dalam package yang sama; subclass di package berbeda tidak bisa mengaksesnya (harus protected atau public)."
+    "correct_answer": "Compile error karena applyWax() bermodifier default sehingga tidak bisa diakses oleh subclass dari package berbeda",
+    "explanation": "Method applyWax() tidak menulis modifier sehingga bermode default (package-private). Subclass di package berbeda tidak bisa mengakses member default; modifier-nya harus diubah menjadi protected atau public."
+  },
+  {
+    "id": 11,
+    "topic": "3. Constructor, this & super",
+    "type": "single",
+    "question": "Berikut ini merupakan ciri-ciri Constructor pada Java, KECUALI...",
+    "options": [
+      "Nama constructor harus sama persis dengan nama class-nya",
+      "Constructor tidak memiliki return value, termasuk void",
+      "Constructor tidak dapat memiliki parameter",
+      "Constructor otomatis dipanggil saat instansiasi objek dengan operator new",
+      "Satu class boleh memiliki lebih dari satu constructor (overloading)"
+    ],
+    "correct_answer": "Constructor tidak dapat memiliki parameter",
+    "explanation": "Constructor BOLEH memiliki 0, 1, atau lebih parameter (0..n). Justru parameter constructor sering digunakan untuk menginisialisasi atribut objek saat pembuatan."
+  },
+  {
+    "id": 12,
+    "topic": "3. Constructor, this & super",
+    "type": "single",
+    "question": "Perhatikan potongan kode berikut. Apa yang terjadi saat program dikompilasi?",
+    "code_snippet": "public class Mahasiswa {\n    private String nama;\n    public Mahasiswa(String nama) {\n        this.nama = nama;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Mahasiswa m = new Mahasiswa();\n    }\n}",
+    "options": [
+      "Berhasil dikompilasi dan m.nama bernilai null",
+      "Berhasil dikompilasi karena Java selalu menambahkan default constructor",
+      "Compile error karena default constructor otomatis hilang begitu constructor eksplisit dibuat",
+      "Runtime error (NullPointerException) saat new Mahasiswa() dijalankan",
+      "Berhasil dikompilasi dan m.nama bernilai \"\""
+    ],
+    "correct_answer": "Compile error karena default constructor otomatis hilang begitu constructor eksplisit dibuat",
+    "explanation": "Default constructor (tanpa parameter) hanya dibuat otomatis oleh kompiler jika class tidak memiliki constructor eksplisit sama sekali. Karena Mahasiswa(String nama) sudah ditulis, new Mahasiswa() menyebabkan compile error."
   },
   {
     "id": 13,
-    "topic": "Inheritance & Super",
-    "type": "single",
-    "question": "Jika sebuah class dideklarasikan sebagai 'public class Buku {}' tanpa menuliskan keyword extends, maka secara otomatis kompiler Java menjadikannya subclass dari...",
-    "options": [
-      "java.lang.Class",
-      "java.lang.Object",
-      "java.lang.System",
-      "java.util.Base",
-      "Tidak memiliki parent class sama sekali"
-    ],
-    "correct_answer": "java.lang.Object",
-    "explanation": "Semua class di Java merupakan turunan langsung maupun tidak langsung dari root class java.lang.Object. Deklarasi 'class Buku' secara implisit dibaca kompiler sebagai 'class Buku extends Object'."
-  },
-  {
-    "id": 14,
-    "topic": "Inheritance & Super",
+    "topic": "3. Constructor, this & super",
     "type": "single",
     "question": "Perhatikan potongan kode berikut. Output apa yang akan dicetak ke layar?",
     "code_snippet": "class Parent {\n    public int x = 5;\n}\nclass Child extends Parent {\n    public int x = 10;\n    public void info(int x) {\n        System.out.println(x + \"-\" + this.x + \"-\" + super.x);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Child().info(20);\n    }\n}",
@@ -213,99 +198,162 @@
       "20-20-5",
       "10-10-5",
       "5-10-20",
-      "Compile error karena nama variabel x sama"
+      "Compile error karena nama atribut x sama"
     ],
     "correct_answer": "20-10-5",
-    "explanation": "Variabel 'x' merujuk pada parameter lokal terdekat (20), 'this.x' merujuk pada atribut milik Child sendiri (10), dan 'super.x' merujuk pada atribut milik Parent (5)."
+    "explanation": "'x' merujuk ke parameter terdekat (20), 'this.x' merujuk ke atribut milik objek saat ini/Child (10), dan 'super.x' merujuk ke atribut milik superclass/Parent (5)."
   },
   {
-    "id": 15,
-    "topic": "Inheritance & Super",
+    "id": 14,
+    "topic": "3. Constructor, this & super",
     "type": "single",
     "question": "Perhatikan kode berikut. Mengapa class Baby mengalami compile error?",
     "code_snippet": "class Parent {\n    String nama;\n    public Parent(String nama) {\n        this.nama = nama;\n    }\n}\n\nclass Baby extends Parent {\n    public void cry() {\n        System.out.println(\"Owek owek\");\n    }\n}",
     "options": [
-      "Karena class Baby tidak menuliskan keyword public",
-      "Karena constructor Parent tidak diwariskan dan kompiler otomatis menyisipkan super() tanpa argumen padahal Parent tidak punya constructor tanpa argumen",
+      "Karena class Baby tidak bermodifier public",
+      "Karena constructor tidak diwariskan dan kompiler otomatis menyisipkan super() tanpa argumen, padahal Parent tidak memiliki no-arg constructor",
       "Karena atribut nama di Parent bersifat default",
-      "Karena method cry() tidak meng-override method dari Parent",
-      "Karena Java tidak mendukung inheritance pada class yang punya constructor"
+      "Karena Baby tidak meng-override method Parent",
+      "Karena super() tidak boleh digunakan pada inheritance"
     ],
-    "correct_answer": "Karena constructor Parent tidak diwariskan dan kompiler otomatis menyisipkan super() tanpa argumen padahal Parent tidak punya constructor tanpa argumen",
-    "explanation": "Constructor tidak diwariskan. Karena Baby tidak menulis constructor, kompiler menambahkan Baby() { super(); }. Padahal Parent sudah punya constructor eksplisit Parent(String), sehingga no-arg constructor Parent() tidak ada → compile error."
+    "correct_answer": "Karena constructor tidak diwariskan dan kompiler otomatis menyisipkan super() tanpa argumen, padahal Parent tidak memiliki no-arg constructor",
+    "explanation": "Karena Baby tidak mendefinisikan constructor, kompiler membuatkan Baby() { super(); }. Namun Parent hanya punya Parent(String), tidak punya Parent(), sehingga pemanggilan implisit super() gagal saat kompilasi."
+  },
+  {
+    "id": 15,
+    "topic": "3. Constructor, this & super",
+    "type": "single",
+    "question": "Perhatikan constructor overloading dengan keyword this(...) berikut. Output apa yang akan dicetak ketika new Kotak() dijalankan?",
+    "code_snippet": "class Kotak {\n    int sisi;\n    public Kotak() {\n        this(10);\n        System.out.print(\"A\");\n    }\n    public Kotak(int s) {\n        this.sisi = s;\n        System.out.print(\"B\" + sisi);\n    }\n}",
+    "options": [
+      "AB10",
+      "B10A",
+      "A10B",
+      "B0A",
+      "Compile error karena this(10) tidak valid"
+    ],
+    "correct_answer": "B10A",
+    "explanation": "Pemanggilan this(10) pada baris pertama Kotak() memanggil constructor Kotak(int s) terlebih dahulu (mencetak B10), baru kemudian kembali melanjutkan baris setelahnya di Kotak() (mencetak A) → B10A."
   },
   {
     "id": 16,
-    "topic": "Inheritance & Super",
-    "type": "multiple",
-    "question": "Pilih SEMUA pernyataan yang BENAR mengenai konsep Inheritance di Java!",
+    "topic": "4. Inheritance",
+    "type": "single",
+    "question": "Kata kunci di Java untuk menerapkan pewarisan antar class dan kata penghubung konseptual untuk hubungan Inheritance secara berurutan adalah...",
     "options": [
-      "Relasi Inheritance direpresentasikan dengan kata penghubung 'is-a'",
-      "Java mendukung multiple inheritance antar class (satu class boleh extends dua class sekaligus)",
-      "Java mendukung single inheritance dan multilevel inheritance",
-      "Pemanggilan super() di dalam constructor subclass wajib diletakkan pada baris pertama",
-      "Atribut bermodifier private pada parent class otomatis bisa diakses langsung oleh subclass",
-      "Constructor parent class dieksekusi lebih dulu sebelum isi constructor subclass selesai"
+      "implements dan has-a",
+      "extends dan is-a",
+      "extends dan has-a",
+      "super dan owns-a",
+      "inherits dan is-a"
     ],
-    "correct_answer": [
-      "Relasi Inheritance direpresentasikan dengan kata penghubung 'is-a'",
-      "Java mendukung single inheritance dan multilevel inheritance",
-      "Pemanggilan super() di dalam constructor subclass wajib diletakkan pada baris pertama",
-      "Constructor parent class dieksekusi lebih dulu sebelum isi constructor subclass selesai"
-    ],
-    "explanation": "Java tidak mendukung multiple inheritance antar class (hanya via interface), dan member private tidak dapat diakses langsung oleh subclass. Keempat pernyataan lainnya adalah aturan baku inheritance di Java."
+    "correct_answer": "extends dan is-a",
+    "explanation": "Pewarisan antar class di Java memakai keyword extends (misal class Manajer extends Pegawai), dan secara konseptual OOP memiliki hubungan 'is-a' (Manajer adalah Pegawai)."
   },
   {
     "id": 17,
-    "topic": "Inheritance & Super",
+    "topic": "4. Inheritance",
     "type": "single",
-    "question": "Manakah di antara anggota (member) superclass berikut yang TIDAK diwariskan kepada subclass-nya?",
+    "question": "Jika sebuah class dideklarasikan sebagai 'public class Buku {}' tanpa keyword extends, maka secara implisit kompiler Java menjadikannya subclass dari...",
     "options": [
-      "Method public",
-      "Atribut protected",
-      "Constructor superclass",
-      "Method protected",
-      "Atribut public"
+      "java.lang.Class",
+      "java.lang.Object",
+      "java.lang.System",
+      "java.util.Base",
+      "Tidak memiliki superclass sama sekali"
     ],
-    "correct_answer": "Constructor superclass",
-    "explanation": "Constructor tidak pernah diwariskan ke subclass; subclass hanya dapat memanggilnya melalui super(...) pada baris pertama constructor subclass. Member private (dan default beda package) juga tidak diwariskan/tidak dapat diakses."
+    "correct_answer": "java.lang.Object",
+    "explanation": "Semua class di Java otomatis berada di bawah root class java.lang.Object. Deklarasi 'class Buku' secara implisit dikompilasi sebagai 'class Buku extends Object'."
   },
   {
     "id": 18,
-    "topic": "Overriding & Overloading",
+    "topic": "4. Inheritance",
+    "type": "multiple",
+    "question": "Pilih SEMUA pernyataan yang BENAR mengenai aturan Inheritance pada class di Java!",
+    "options": [
+      "Java hanya mendukung single inheritance antar class (satu subclass punya satu parent class langsung)",
+      "Java mendukung multilevel inheritance (A ← B ← C)",
+      "Satu class Java boleh langsung extends dua class sekaligus (class C extends A, B)",
+      "Constructor superclass tidak diwariskan ke subclass",
+      "Atribut bermodifier private pada superclass otomatis dapat diakses langsung di subclass",
+      "Pemanggilan super(...) di dalam constructor subclass wajib berada pada baris pertama"
+    ],
+    "correct_answer": [
+      "Java hanya mendukung single inheritance antar class (satu subclass punya satu parent class langsung)",
+      "Java mendukung multilevel inheritance (A ← B ← C)",
+      "Constructor superclass tidak diwariskan ke subclass",
+      "Pemanggilan super(...) di dalam constructor subclass wajib berada pada baris pertama"
+    ],
+    "explanation": "Java tidak mendukung multiple inheritance antar class (class C extends A, B adalah compile error) dan member private tidak dapat diakses langsung oleh subclass. Keempat pernyataan lainnya benar."
+  },
+  {
+    "id": 19,
+    "topic": "4. Inheritance",
     "type": "single",
-    "question": "Kemampuan subclass untuk mendeklarasikan ulang method yang diwarisi dari parent class dengan nama, daftar parameter, dan return type yang sama untuk memberikan perilaku lebih spesifik disebut...",
+    "question": "Perhatikan potongan kode pewarisan berikut. Mengapa baris 'nama = n;' pada class Manajer menghasilkan pesan error 'nama has private access in Pegawai'?",
+    "code_snippet": "public class Pegawai {\n    private String nama;\n    public double gaji;\n}\n\npublic class Manajer extends Pegawai {\n    public String departemen;\n    public void isiData(String n, String d) {\n        nama = n; // ERROR\n        departemen = d;\n    }\n}",
+    "options": [
+      "Karena class Manajer tidak memiliki constructor",
+      "Karena atribut private milik superclass tidak dapat diakses langsung oleh subclass",
+      "Karena keyword this tidak ditulis sebelum nama",
+      "Karena tipe data String tidak bisa diwariskan",
+      "Karena gaji belum diinisialisasi"
+    ],
+    "correct_answer": "Karena atribut private milik superclass tidak dapat diakses langsung oleh subclass",
+    "explanation": "Member dengan modifier private hanya bisa diakses dari dalam class yang mendeklarasikannya sendiri (Pegawai). Subclass harus mengaksesnya melalui method getter/setter atau mengubah modifier menjadi protected."
+  },
+  {
+    "id": 20,
+    "topic": "4. Inheritance",
+    "type": "single",
+    "question": "Perhatikan urutan eksekusi constructor pada pewarisan bertingkat (multilevel inheritance) berikut. Output apa yang tercetak?",
+    "code_snippet": "class A { A() { System.out.print(\"1\"); } }\nclass B extends A { B() { System.out.print(\"2\"); } }\nclass C extends B { C() { System.out.print(\"3\"); } }\n\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n    }\n}",
+    "options": [
+      "321",
+      "123",
+      "3",
+      "13",
+      "Compile error karena super() tidak ditulis eksplisit"
+    ],
+    "correct_answer": "123",
+    "explanation": "Kompiler menyisipkan super() secara implisit di awal setiap constructor subclass. Akibatnya constructor paling atas (A) dieksekusi selesai lebih dulu, lalu B, lalu C → mencetak 123."
+  },
+  {
+    "id": 21,
+    "topic": "5. Overloading & Overriding",
+    "type": "single",
+    "question": "Kemampuan subclass mendeklarasikan ulang method warisan parent class dengan nama, parameter, dan return type yang sama untuk memberikan perilaku lebih spesifik disebut...",
     "options": [
       "Method Overloading",
       "Method Overriding",
       "Constructor Chaining",
       "Encapsulation",
-      "Downcasting"
+      "Upcasting"
     ],
     "correct_answer": "Method Overriding",
-    "explanation": "Method Overriding adalah penulisan ulang method parent class di subclass dengan signature dan return type yang sama agar subclass punya implementasi yang lebih spesifik."
+    "explanation": "Method Overriding memodifikasi implementasi method dari superclass di dalam subclass dengan signature dan return type yang sama agar perilaku subclass lebih spesifik."
   },
   {
-    "id": 19,
-    "topic": "Overriding & Overloading",
+    "id": 22,
+    "topic": "5. Overloading & Overriding",
     "type": "single",
-    "question": "Perhatikan potongan kode berikut. Apakah kode tersebut valid untuk dikompilasi?",
+    "question": "Perhatikan kode berikut. Apa yang terjadi saat program dikompilasi?",
     "code_snippet": "public class Parent {\n    public void doSomething() {\n        System.out.println(\"Parent\");\n    }\n}\n\npublic class Child extends Parent {\n    private void doSomething() {\n        System.out.println(\"Child\");\n    }\n}",
     "options": [
-      "Valid, dan akan mencetak \"Child\" saat dipanggil dari objek Child",
-      "Valid, karena method di Child bersifat private sehingga dianggap method baru",
+      "Berhasil dikompilasi dan mencetak \"Child\" saat dipanggil",
+      "Berhasil dikompilasi karena private dianggap method terpisah",
       "Compile error karena access modifier overriding method tidak boleh lebih sempit daripada overridden method",
-      "Valid saat kompilasi, tetapi menghasilkan RuntimeException",
-      "Compile error karena method tidak mengembalikan nilai"
+      "Berhasil dikompilasi tetapi error saat runtime",
+      "Compile error karena method bertipe void"
     ],
     "correct_answer": "Compile error karena access modifier overriding method tidak boleh lebih sempit daripada overridden method",
-    "explanation": "Aturan Overriding: access modifier method di subclass harus SAMA atau LEBIH LUAS dibanding parent class. Mengubah public menjadi private mempersempit akses sehingga menyebabkan compile error."
+    "explanation": "Aturan Overriding: mode akses di subclass harus SAMA atau LEBIH LUAS dibanding parent class. Mengubah public menjadi private melanggar aturan tersebut dan menghasilkan compile error."
   },
   {
-    "id": 20,
-    "topic": "Overriding & Overloading",
+    "id": 23,
+    "topic": "5. Overloading & Overriding",
     "type": "multiple",
-    "question": "Diketahui pada class Kalkulator terdapat method:\n\npublic int hitung(int a, String b)\n\nPilih SEMUA deklarasi method di bawah ini yang VALID sebagai Method Overloading terhadap method tersebut!",
+    "question": "Diketahui pada class Kalkulator terdapat method:\n\npublic int hitung(int a, String b)\n\nPilih SEMUA deklarasi method berikut yang VALID sebagai Method Overloading terhadap method tersebut!",
     "options": [
       "public int hitung(int x, String y)",
       "public double hitung(int a, String b)",
@@ -319,43 +367,43 @@
       "public int hitung(int a, int b)",
       "public int hitung(int a, String b, double c)"
     ],
-    "explanation": "Overloading wajib berbeda daftar parameternya (jumlah, tipe data, atau urutan tipe data). Mengubah nama variabel saja (x, y) atau hanya mengubah return type / access modifier TIDAK dianggap overloading dan menyebabkan compile error."
+    "explanation": "Overloading wajib berbeda daftar parameternya (jumlah, tipe data, atau urutan tipe data). Mengubah nama variabel parameter saja (x, y) atau hanya mengubah return type / access modifier BUKAN overloading (compile error)."
   },
   {
-    "id": 21,
-    "topic": "Overriding & Overloading",
+    "id": 24,
+    "topic": "5. Overloading & Overriding",
     "type": "single",
-    "question": "Pada pemrograman berorientasi objek di Java, apa saja yang membentuk sebuah Method Signature?",
+    "question": "Manakah komponen yang membentuk sebuah Method Signature pada pemrograman Java?",
     "options": [
       "Access modifier, return type, dan nama method",
-      "Nama method dan daftar tipe parameternya",
+      "Nama method dan daftar tipe parameternya (jumlah, tipe, urutan)",
       "Return type dan nama variabel parameternya",
-      "Nama method, return type, dan daftar exception",
-      "Nama class dan nama method"
+      "Nama method dan return type saja",
+      "Nama class dan access modifier"
     ],
-    "correct_answer": "Nama method dan daftar tipe parameternya",
-    "explanation": "Method signature di Java terdiri dari nama method serta jumlah, tipe, dan urutan parameter. Return type dan nama variabel parameter bukan bagian dari signature."
+    "correct_answer": "Nama method dan daftar tipe parameternya (jumlah, tipe, urutan)",
+    "explanation": "Method signature di Java terdiri atas nama method dan daftar tipe parameter (jumlah, tipe, urutan). Return type dan nama variabel parameter bukan bagian dari signature."
   },
   {
-    "id": 22,
-    "topic": "Overriding & Overloading",
+    "id": 25,
+    "topic": "5. Overloading & Overriding",
     "type": "single",
-    "question": "Polymorphism di Java secara umum diklasifikasikan menjadi dua jenis, yaitu...",
+    "question": "Perhatikan perbandingan antara Overloading dan Overriding berikut. Manakah pernyataan yang PALING TEPAT?",
     "options": [
-      "Static Variable dan Dynamic Variable",
-      "Overload dan Override",
-      "Abstract dan Interface",
-      "Inheritance dan Aggregation",
-      "Constructor dan Destructor"
+      "Overloading hanya boleh dilakukan antar parent class dan subclass",
+      "Overriding mengharuskan daftar parameter yang berbeda antara parent dan subclass",
+      "Overloading termasuk compile-time polymorphism, sedangkan Overriding termasuk runtime polymorphism",
+      "Overloading cukup dilakukan dengan membedakan return type saja",
+      "Overriding tidak membutuhkan hubungan inheritance"
     ],
-    "correct_answer": "Overload dan Override",
-    "explanation": "Dua jenis utama polymorphism di Java adalah Overloading (compile-time / static polymorphism) dan Overriding (runtime / dynamic polymorphism)."
+    "correct_answer": "Overloading termasuk compile-time polymorphism, sedangkan Overriding termasuk runtime polymorphism",
+    "explanation": "Overloading diselesaikan saat compile-time berdasarkan argumen yang dikirim (boleh di satu class yang sama atau antar parent-subclass). Overriding membutuhkan inheritance dan diselesaikan saat runtime (VMI)."
   },
   {
-    "id": 23,
-    "topic": "Polymorphism & Casting",
+    "id": 26,
+    "topic": "6. Polymorphism",
     "type": "single",
-    "question": "Perhatikan potongan kode berikut. Output apa yang akan dihasilkan berdasarkan konsep Virtual Method Invocation (VMI)?",
+    "question": "Perhatikan potongan kode berikut. Output apa yang dihasilkan berdasarkan mekanisme Virtual Method Invocation (VMI)?",
     "code_snippet": "class Employee {\n    void info() { System.out.println(\"Employee\"); }\n}\nclass Manager extends Employee {\n    void info() { System.out.println(\"Manager\"); }\n}\npublic class TesVMI {\n    public static void main(String[] args) {\n        Employee emp = new Manager();\n        emp.info();\n    }\n}",
     "options": [
       "Employee",
@@ -365,169 +413,339 @@
       "ClassCastException saat runtime"
     ],
     "correct_answer": "Manager",
-    "explanation": "Pada Virtual Method Invocation (syarat: polymorphism + overriding), method yang dieksekusi ditentukan oleh runtime type objek (Manager), bukan compile-time type referensinya (Employee)."
-  },
-  {
-    "id": 24,
-    "topic": "Polymorphism & Casting",
-    "type": "single",
-    "question": "Diketahui Manager extends Employee, dan class Manager memiliki method khusus aturTim() yang tidak ada di class Employee. Jika kita menulis:\n\nEmployee emp = new Manager();\nemp.aturTim();\n\nApa yang akan terjadi?",
-    "options": [
-      "Method aturTim() milik Manager berjalan normal berkat VMI",
-      "Compile error karena tipe referensi Employee tidak mengenali method aturTim()",
-      "Runtime error (NullPointerException)",
-      "Otomatis dilakukan downcasting oleh JVM",
-      "Method aturTim() diabaikan tanpa error"
-    ],
-    "correct_answer": "Compile error karena tipe referensi Employee tidak mengenali method aturTim()",
-    "explanation": "Saat compile-time, emp bertipe Employee sehingga hanya bisa mengakses member non-private yang dideklarasikan di Employee. Untuk memanggil aturTim(), perlu downcasting eksplisit: ((Manager) emp).aturTim()."
-  },
-  {
-    "id": 25,
-    "topic": "Polymorphism & Casting",
-    "type": "single",
-    "question": "Apa fungsi utama dari operator 'instanceof' ketika digunakan bersama Polymorphic Arguments?",
-    "options": [
-      "Membuat instance baru dari sebuah class secara dinamis",
-      "Mengecek tipe asal/runtime suatu objek sebelum melakukan casting agar terhindar dari ClassCastException",
-      "Mengubah tipe data primitif menjadi tipe referensi",
-      "Membandingkan isi dua buah objek apakah identik",
-      "Mewarisi seluruh atribut dari interface"
-    ],
-    "correct_answer": "Mengecek tipe asal/runtime suatu objek sebelum melakukan casting agar terhindar dari ClassCastException",
-    "explanation": "Operator instanceof mengembalikan boolean untuk memverifikasi apakah referensi objek merujuk ke instance subclass/interface tertentu sebelum dilakukan explicit downcasting."
-  },
-  {
-    "id": 26,
-    "topic": "Polymorphism & Casting",
-    "type": "single",
-    "question": "Diketahui Grapefruit dan Tangelo keduanya adalah subclass dari Citrus (Grapefruit dan Tangelo tidak saling mewarisi). Perhatikan kode berikut, apa yang terjadi pada baris ke-5?",
-    "code_snippet": "1. Grapefruit g = new Grapefruit();\n2. Citrus c = g;\n3. Grapefruit g1 = (Grapefruit) c;\n4. Tangelo t = (Tangelo) c;\n5. System.out.println(\"Selesai\");",
-    "options": [
-      "Compile error pada baris 2 karena butuh casting eksplisit",
-      "Compile error pada baris 4 karena c tidak bisa di-cast ke Tangelo",
-      "Lolos kompilasi, tetapi melempar ClassCastException pada baris 4 saat runtime",
-      "Berjalan normal hingga mencetak \"Selesai\"",
-      "Compile error pada baris 3 karena g1 dan g bertipe sama"
-    ],
-    "correct_answer": "Lolos kompilasi, tetapi melempar ClassCastException pada baris 4 saat runtime",
-    "explanation": "Baris 2 adalah upcasting implisit (legal). Baris 4 lolos kompilasi karena Tangelo adalah subclass Citrus, tetapi saat runtime JVM mendeteksi objek asli di c adalah Grapefruit (bukan Tangelo), sehingga melempar ClassCastException."
+    "explanation": "Pada Virtual Method Invocation (polymorphism + overriding), method yang dijalankan ditentukan oleh runtime type objek (Manager), bukan compile-time type variabel referensinya (Employee)."
   },
   {
     "id": 27,
-    "topic": "Polymorphism & Casting",
+    "topic": "6. Polymorphism",
     "type": "single",
-    "question": "Manakah aturan Object Reference Conversion yang BENAR di Java?",
+    "question": "Diketahui Manager extends Employee, dan class Manager memiliki method khusus aturTim() yang tidak dideklarasikan di Employee. Apa yang terjadi pada kode berikut?",
+    "code_snippet": "Employee emp = new Manager();\nemp.aturTim();",
     "options": [
-      "Mengonversi dari superclass ke subclass selalu terjadi secara otomatis (implisit)",
-      "Mengonversi secara implisit dari tipe Interface ke tipe Class implementornya diperbolehkan",
-      "Mengonversi dari subclass ke superclass (upcasting) diizinkan secara implisit tanpa casting",
-      "Object reference dapat mengikuti arithmetic promotion seperti tipe primitif",
-      "Array tidak dapat dikonversi ke tipe java.lang.Object"
+      "Berjalan normal dan memanggil aturTim() milik Manager lewat VMI",
+      "Compile error karena compile-time type Employee tidak memiliki method aturTim()",
+      "Runtime error (NullPointerException)",
+      "Otomatis dilakukan downcasting oleh kompiler",
+      "Baris emp.aturTim() dilewati tanpa error"
     ],
-    "correct_answer": "Mengonversi dari subclass ke superclass (upcasting) diizinkan secara implisit tanpa casting",
-    "explanation": "Upcasting (subclass → superclass atau class → interface yang diimplementasikan) selalu legal secara implisit. Sebaliknya, downcasting (superclass → subclass atau interface → class) wajib memakai casting eksplisit."
+    "correct_answer": "Compile error karena compile-time type Employee tidak memiliki method aturTim()",
+    "explanation": "Saat kompilasi, variabel emp bertipe Employee sehingga hanya dapat mengakses member non-private yang ada di Employee. Untuk memanggil aturTim(), perlu downcasting eksplisit: ((Manager) emp).aturTim()."
   },
   {
     "id": 28,
-    "topic": "Abstract, Interface & Inner Class",
+    "topic": "6. Polymorphism",
     "type": "single",
-    "question": "Manakah pernyataan berikut yang menunjukkan perbedaan utama antara Abstract Class dan Interface (konsep dasar PBO Java)?",
+    "question": "Perhatikan method cetakGaji(Pegawai peg) yang dapat menerima objek Manajer maupun Engineer (keduanya subclass Pegawai). Teknik ini disebut...",
+    "code_snippet": "public static void cetakGaji(Pegawai peg) {\n    if (peg instanceof Manajer) {\n        Manajer m = (Manajer) peg;\n        System.out.println(\"Gaji Manajer\");\n    }\n}",
     "options": [
-      "Abstract class tidak dapat memiliki constructor, sedangkan interface dapat memiliki constructor",
-      "Abstract class dapat memiliki method konkret (dengan implementasi body) sekaligus method abstrak",
-      "Interface dapat memiliki atribut bertipe private non-final",
-      "Abstract class dapat diinstansiasi langsung dengan operator new",
-      "Satu class hanya boleh mengimplementasikan satu interface saja"
+      "Constructor Overloading",
+      "Polymorphic Arguments dengan pengecekan instanceof dan downcasting",
+      "Multiple Inheritance",
+      "Information Hiding",
+      "Upcasting eksplisit"
     ],
-    "correct_answer": "Abstract class dapat memiliki method konkret (dengan implementasi body) sekaligus method abstrak",
-    "explanation": "Abstract class dapat memiliki atribut biasa, constructor, method abstrak, dan method konkret (berisi body). Sebaliknya, interface tidak punya constructor, atributnya otomatis public static final, dan method-nya secara default public abstract."
+    "correct_answer": "Polymorphic Arguments dengan pengecekan instanceof dan downcasting",
+    "explanation": "Polymorphic arguments memungkinkan satu parameter bertipe superclass menerima objek dari berbagai subclass-nya. Operator instanceof digunakan untuk memverifikasi tipe asal objek sebelum downcasting agar aman."
   },
   {
     "id": 29,
-    "topic": "Abstract, Interface & Inner Class",
+    "topic": "6. Polymorphism",
     "type": "single",
-    "question": "Pada sebuah Interface di Java, atribut (variabel) dan method yang dideklarasikan di dalamnya secara otomatis memiliki sifat...",
+    "question": "Diketahui Grapefruit dan Tangelo keduanya adalah subclass langsung dari Citrus (tidak saling mewarisi). Apa yang terjadi saat kode berikut dikompilasi dan dijalankan?",
+    "code_snippet": "1. Grapefruit g = new Grapefruit();\n2. Citrus c = g;\n3. Grapefruit g1 = (Grapefruit) c;\n4. Tangelo t = (Tangelo) c;\n5. System.out.println(\"Selesai\");",
     "options": [
-      "Variabel: private final; Method: protected abstract",
-      "Variabel: public static final; Method: public abstract",
-      "Variabel: default static; Method: public final",
-      "Variabel: protected static; Method: private abstract",
-      "Variabel: public; Method: static void"
+      "Compile error pada baris 2 karena membutuhkan casting eksplisit",
+      "Compile error pada baris 4 karena c bertipe Citrus",
+      "Lolos kompilasi, namun melempar ClassCastException pada baris 4 saat runtime",
+      "Berjalan sukses hingga mencetak \"Selesai\"",
+      "Compile error pada baris 3"
     ],
-    "correct_answer": "Variabel: public static final; Method: public abstract",
-    "explanation": "Semua variabel di dalam interface secara implisit adalah konstanta (public static final), dan semua method standarnya otomatis bersifat public abstract (tanpa body)."
+    "correct_answer": "Lolos kompilasi, namun melempar ClassCastException pada baris 4 saat runtime",
+    "explanation": "Baris 2 adalah upcasting implisit (legal). Baris 4 lolos kompilasi karena Tangelo adalah subclass Citrus, tetapi saat runtime JVM mendeteksi objek asli di c adalah Grapefruit sehingga melempar ClassCastException."
   },
   {
     "id": 30,
-    "topic": "Abstract, Interface & Inner Class",
+    "topic": "6. Polymorphism",
     "type": "single",
-    "question": "Sebuah class 'Pesawat' ingin mewarisi abstract class 'Kendaraan' sekaligus mengimplementasikan dua interface: 'Terbang' dan 'Navigasi'. Manakah deklarasi header class yang BENAR?",
+    "question": "Manakah pernyataan yang BENAR mengenai konsep Polymorphism dan Object Reference Conversion di Java?",
     "options": [
-      "public class Pesawat implements Terbang, Navigasi extends Kendaraan",
-      "public class Pesawat extends Kendaraan, Terbang, Navigasi",
-      "public class Pesawat extends Kendaraan implements Terbang, Navigasi",
-      "public class Pesawat implements Kendaraan extends Terbang, Navigasi",
-      "public class Pesawat extends Kendaraan implements Terbang implements Navigasi"
+      "Polymorphism memungkinkan sebuah class hanya memiliki satu bentuk method",
+      "Upcasting (dari subclass ke superclass) terjadi secara otomatis/implisit tanpa perlu tanda kurung casting",
+      "Downcasting (dari superclass ke subclass) selalu terjadi secara otomatis tanpa casting eksplisit",
+      "Polymorphism dibagi menjadi dua jenis yaitu Static Variable dan Dynamic Variable",
+      "Mengonversi secara implisit dari tipe Interface ke tipe Class implementornya diperbolehkan"
     ],
-    "correct_answer": "public class Pesawat extends Kendaraan implements Terbang, Navigasi",
-    "explanation": "Di Java, keyword extends harus selalu ditulis SEBELUM implements. Satu class hanya bisa extends 1 class, namun bisa implements banyak interface yang dipisahkan dengan tanda koma."
+    "correct_answer": "Upcasting (dari subclass ke superclass) terjadi secara otomatis/implisit tanpa perlu tanda kurung casting",
+    "explanation": "Upcasting (subclass → superclass atau class → interface) selalu legal secara implisit. Downcasting (superclass → subclass atau interface → class) wajib memakai casting eksplisit dan dicek saat runtime."
   },
   {
     "id": 31,
-    "topic": "Abstract, Interface & Inner Class",
+    "topic": "7. Abstract Class & Method",
     "type": "single",
-    "question": "Apa konsekuensi yang terjadi jika sebuah subclass mewarisi abstract class (atau mengimplementasikan interface), tetapi TIDAK mengimplementasikan seluruh abstract method yang ada?",
+    "question": "Manakah pernyataan yang BENAR mengenai Abstract Class dan Abstract Method di Java?",
     "options": [
-      "Kompiler otomatis membuatkan body kosong untuk method yang terlewat",
-      "Subclass tersebut wajib dideklarasikan sebagai abstract class",
-      "Subclass tetap bisa diinstansiasi selama method tersebut tidak dipanggil",
-      "Method yang tidak diimplementasikan otomatis berubah menjadi private",
-      "Java akan mengubah subclass menjadi interface secara otomatis"
+      "Abstract class dapat diinstansiasi langsung dengan operator new",
+      "Abstract method harus selalu memiliki blok implementasi { ... }",
+      "Abstract class tidak dapat diinstansiasi langsung; objek hanya bisa dibuat dari concrete subclass-nya",
+      "Abstract class dilarang memiliki atribut dan method konkret",
+      "Abstract class tidak boleh memiliki constructor"
     ],
-    "correct_answer": "Subclass tersebut wajib dideklarasikan sebagai abstract class",
-    "explanation": "Jika subclass (atau class implementor interface) tidak mengimplementasikan semua abstract method, maka class tersebut belum konkret dan wajib ditandai dengan keyword abstract (sehingga tidak bisa di-new)."
+    "correct_answer": "Abstract class tidak dapat diinstansiasi langsung; objek hanya bisa dibuat dari concrete subclass-nya",
+    "explanation": "Abstract class tidak dapat di-new secara langsung. Namun abstract class tetap boleh memiliki atribut biasa, constructor (dipanggil via super()), method abstrak (tanpa body), dan method konkret (dengan body)."
   },
   {
     "id": 32,
-    "topic": "Abstract, Interface & Inner Class",
+    "topic": "7. Abstract Class & Method",
     "type": "single",
-    "question": "Perhatikan potongan kode Inner Class berikut. Manakah cara instansiasi objek 'Inner' dari luar class 'Outer' yang BENAR?",
-    "code_snippet": "class Outer {\n    class NonStaticInner {}\n    static class StaticInner {}\n}",
+    "question": "Jika class 'Truk' mewarisi abstract class 'Kendaraan' yang memiliki 2 abstract method, tetapi 'Truk' hanya mengimplementasikan 1 abstract method saja, maka apa yang WAJIB dilakukan pada class 'Truk' agar tidak compile error?",
     "options": [
-      "Outer.NonStaticInner a = new Outer.NonStaticInner();",
-      "Outer.StaticInner b = new Outer().new StaticInner();",
-      "Outer.NonStaticInner a = new Outer().new NonStaticInner(); dan Outer.StaticInner b = new Outer.StaticInner();",
-      "NonStaticInner a = new NonStaticInner(); dan StaticInner b = new StaticInner();",
-      "Outer.NonStaticInner a = Outer.new NonStaticInner();"
+      "Menjadikan class Truk sebagai final class",
+      "Mendeklarasikan class Truk sebagai abstract class",
+      "Mengubah extends menjadi implements",
+      "Menambahkan default constructor kosong pada Truk",
+      "Mengubah modifier abstract method yang belum diimplementasi menjadi private"
     ],
-    "correct_answer": "Outer.NonStaticInner a = new Outer().new NonStaticInner(); dan Outer.StaticInner b = new Outer.StaticInner();",
-    "explanation": "Non-static inner class terikat pada instance outer class sehingga butuh objek Outer terlebih dahulu (new Outer().new NonStaticInner()). Sebaliknya, static inner class tidak membutuhkan objek Outer (new Outer.StaticInner())."
+    "correct_answer": "Mendeklarasikan class Truk sebagai abstract class",
+    "explanation": "Jika subclass tidak mengimplementasikan seluruh abstract method milik parent-nya, maka subclass tersebut masih belum lengkap (konkret) dan wajib dideklarasikan dengan keyword abstract."
   },
   {
     "id": 33,
-    "topic": "Abstract, Interface & Inner Class",
-    "type": "multiple",
-    "question": "Pilih SEMUA pernyataan yang BENAR mengenai Local Inner Class dan Anonymous Inner Class!",
+    "topic": "7. Abstract Class & Method",
+    "type": "single",
+    "question": "Perhatikan potongan abstract class berikut. Method calcFuelNeeds() yang berupa method konkret (non-abstract) namun memanggil abstract method calcTripDistance() dan calcFuelEfficiency() disebut sebagai...",
+    "code_snippet": "public abstract class Vehicle {\n    public abstract double calcFuelEfficiency();\n    public abstract double calcTripDistance();\n\n    public double calcFuelNeeds() {\n        return calcTripDistance() / calcFuelEfficiency();\n    }\n}",
     "options": [
-      "Local Inner Class didefinisikan di dalam sebuah method",
-      "Local Inner Class boleh menggunakan access modifier public atau private",
-      "Anonymous Inner Class tidak memiliki nama class dan tidak memiliki constructor",
-      "Anonymous Inner Class sering digunakan untuk mengimplementasikan event listener secara singkat",
-      "Hasil kompilasi Non-Static Inner Class bernama Inner di dalam Outer adalah file Outer$Inner.class",
-      "Interface boleh dideklarasikan secara bebas di dalam Non-Static Inner Class"
+      "Abstract Method",
+      "Template Method",
+      "Constructor Method",
+      "Overloaded Method",
+      "Static Factory Method"
     ],
-    "correct_answer": [
-      "Local Inner Class didefinisikan di dalam sebuah method",
-      "Anonymous Inner Class tidak memiliki nama class dan tidak memiliki constructor",
-      "Anonymous Inner Class sering digunakan untuk mengimplementasikan event listener secara singkat",
-      "Hasil kompilasi Non-Static Inner Class bernama Inner di dalam Outer adalah file Outer$Inner.class"
-    ],
-    "explanation": "Local dan Anonymous Inner Class tidak boleh memiliki access modifier (public/private/protected/static). Selain itu, Anonymous Inner Class tidak punya nama maupun constructor, dan hasil kompilasi inner class menggunakan pemisah '$' (Outer$Inner.class)."
+    "correct_answer": "Template Method",
+    "explanation": "Sesuai modul PBO (T8), Template Method adalah method non-abstract (konkret) di dalam abstract class yang memanggil abstract method yang implementasinya diserahkan kepada masing-masing subclass."
   },
   {
     "id": 34,
-    "topic": "UML Class Diagram & Coupling",
+    "topic": "7. Abstract Class & Method",
+    "type": "single",
+    "question": "Perhatikan potongan kode berikut. Output apa yang akan dicetak ke layar?",
+    "code_snippet": "abstract class Bentuk {\n    String warna;\n    Bentuk(String w) {\n        this.warna = w;\n    }\n    abstract double luas();\n}\nclass Persegi extends Bentuk {\n    double sisi;\n    Persegi(String w, double s) {\n        super(w);\n        this.sisi = s;\n    }\n    double luas() { return sisi * sisi; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Bentuk b = new Persegi(\"Biru\", 4);\n        System.out.println(b.warna + \":\" + b.luas());\n    }\n}",
+    "options": [
+      "Compile error karena abstract class tidak boleh punya constructor",
+      "Compile error karena Bentuk tidak bisa menjadi tipe variabel b",
+      "Biru:16.0",
+      "null:16.0",
+      "Runtime error saat super(w) dipanggil"
+    ],
+    "correct_answer": "Biru:16.0",
+    "explanation": "Abstract class boleh memiliki constructor (dipanggil melalui super(w) oleh subclass untuk inisialisasi atribut) dan boleh menjadi tipe referensi polimorfik (Bentuk b = new Persegi(...)). Outputnya adalah Biru:16.0."
+  },
+  {
+    "id": 35,
+    "topic": "7. Abstract Class & Method",
+    "type": "multiple",
+    "question": "Pilih SEMUA pernyataan yang BENAR mengenai Abstract Class di Java!",
+    "options": [
+      "Dideklarasikan dengan keyword abstract sebelum class",
+      "Dapat memiliki campuran method konkret dan method abstrak",
+      "Dapat diinstansiasi langsung dengan new NamaAbstractClass()",
+      "Pada UML Class Diagram, nama abstract class dan abstract method ditulis miring (italic)",
+      "Dapat memiliki constructor untuk menginisialisasi atribut melalui super() dari subclass",
+      "Sebuah class boleh melakukan extends terhadap dua abstract class sekaligus"
+    ],
+    "correct_answer": [
+      "Dideklarasikan dengan keyword abstract sebelum class",
+      "Dapat memiliki campuran method konkret dan method abstrak",
+      "Pada UML Class Diagram, nama abstract class dan abstract method ditulis miring (italic)",
+      "Dapat memiliki constructor untuk menginisialisasi atribut melalui super() dari subclass"
+    ],
+    "explanation": "Abstract class tidak bisa di-new langsung dan tetap mengikuti aturan single inheritance (hanya boleh extends 1 class). Keempat pernyataan lainnya adalah sifat resmi abstract class."
+  },
+  {
+    "id": 36,
+    "topic": "8. Interface vs Abstract Class",
+    "type": "single",
+    "question": "Kata kunci untuk mengimplementasikan interface pada sebuah class serta sifat otomatis variabel dan method di dalam interface (secara standar/default) adalah...",
+    "options": [
+      "extends; variabel private; method protected abstract",
+      "implements; variabel public static final; method public abstract",
+      "implements; variabel default; method private final",
+      "uses; variabel public final; method static void",
+      "implements; variabel protected static; method public concrete"
+    ],
+    "correct_answer": "implements; variabel public static final; method public abstract",
+    "explanation": "Class menggunakan keyword implements untuk mengimplementasikan interface. Di dalam interface, semua variabel otomatis bersifat konstanta (public static final) dan method standarnya otomatis public abstract."
+  },
+  {
+    "id": 37,
+    "topic": "8. Interface vs Abstract Class",
+    "type": "single",
+    "question": "Manakah pernyataan berikut yang menunjukkan perbedaan utama antara Abstract Class dan Interface?",
+    "options": [
+      "Interface dapat memiliki constructor, sedangkan abstract class tidak dapat memiliki constructor",
+      "Abstract class dapat memiliki method konkret (dengan implementasi body) serta atribut non-final, sedangkan interface tidak punya constructor dan atributnya otomatis public static final",
+      "Abstract class mendukung multiple inheritance antar class, sedangkan interface hanya boleh diimplementasikan satu per class",
+      "Interface dapat diinstansiasi dengan operator new, sedangkan abstract class tidak",
+      "Abstract class tidak boleh memiliki method abstrak"
+    ],
+    "correct_answer": "Abstract class dapat memiliki method konkret (dengan implementasi body) serta atribut non-final, sedangkan interface tidak punya constructor dan atributnya otomatis public static final",
+    "explanation": "Abstract class dapat menyimpan state (atribut biasa), constructor, dan method konkret/abstrak (single extends). Interface tidak punya constructor, atributnya otomatis public static final, dan mendukung multiple implementation."
+  },
+  {
+    "id": 38,
+    "topic": "8. Interface vs Abstract Class",
+    "type": "single",
+    "question": "Class 'Pesawat' mewarisi abstract class 'Kendaraan' sekaligus mengimplementasikan dua interface: 'Flyer' dan 'Navigasi'. Manakah deklarasi header class yang BENAR?",
+    "options": [
+      "public class Pesawat implements Flyer, Navigasi extends Kendaraan",
+      "public class Pesawat extends Kendaraan, Flyer, Navigasi",
+      "public class Pesawat extends Kendaraan implements Flyer, Navigasi",
+      "public class Pesawat implements Kendaraan extends Flyer, Navigasi",
+      "public class Pesawat extends Kendaraan implements Flyer implements Navigasi"
+    ],
+    "correct_answer": "public class Pesawat extends Kendaraan implements Flyer, Navigasi",
+    "explanation": "Aturan sintaks Java: keyword extends wajib ditulis SEBELUM implements. Multiple interface ditulis setelah satu keyword implements dan dipisahkan dengan koma."
+  },
+  {
+    "id": 39,
+    "topic": "8. Interface vs Abstract Class",
+    "type": "single",
+    "question": "Perhatikan potongan kode implementasi interface berikut. Mengapa class Burung mengalami compile error?",
+    "code_snippet": "interface Flyer {\n    void takeOff();\n}\n\nclass Burung implements Flyer {\n    void takeOff() {\n        System.out.println(\"Terbang!\");\n    }\n}",
+    "options": [
+      "Karena interface Flyer tidak memiliki constructor",
+      "Karena method takeOff() di interface otomatis public, sehingga di class Burung wajib ditulis public (tidak boleh menyempit jadi default)",
+      "Karena keyword implements seharusnya diganti extends",
+      "Karena interface Flyer tidak diawali keyword abstract",
+      "Karena method takeOff() harus mengembalikan nilai boolean"
+    ],
+    "correct_answer": "Karena method takeOff() di interface otomatis public, sehingga di class Burung wajib ditulis public (tidak boleh menyempit jadi default)",
+    "explanation": "Di dalam interface, void takeOff() otomatis bersifat public abstract. Ketika diimplementasikan di class Burung tanpa modifier, aksesnya menyempit menjadi default → melanggar aturan overriding (compile error). Harus ditulis: public void takeOff()."
+  },
+  {
+    "id": 40,
+    "topic": "8. Interface vs Abstract Class",
+    "type": "multiple",
+    "question": "Pilih SEMUA pernyataan yang BENAR mengenai pewarisan dan penggunaan Interface di Java!",
+    "options": [
+      "Satu class boleh mengimplementasikan lebih dari satu interface sekaligus",
+      "Sebuah interface boleh mewarisi (extends) lebih dari satu interface lain",
+      "Interface mewarisi interface lain menggunakan keyword implements",
+      "Interface dapat digunakan untuk mengatasi keterbatasan tidak adanya multiple inheritance antar class di Java",
+      "Class yang mengimplementasikan interface tetapi tidak mengimplementasikan semua method-nya wajib dideklarasikan abstract",
+      "Atribut di dalam interface nilainya dapat diubah-ubah bebas oleh class implementor"
+    ],
+    "correct_answer": [
+      "Satu class boleh mengimplementasikan lebih dari satu interface sekaligus",
+      "Sebuah interface boleh mewarisi (extends) lebih dari satu interface lain",
+      "Interface dapat digunakan untuk mengatasi keterbatasan tidak adanya multiple inheritance antar class di Java",
+      "Class yang mengimplementasikan interface tetapi tidak mengimplementasikan semua method-nya wajib dideklarasikan abstract"
+    ],
+    "explanation": "Antar interface menggunakan keyword extends (bukan implements), dan atribut interface bersifat final (konstanta) sehingga nilainya tidak dapat diubah. Keempat pernyataan lainnya benar."
+  },
+  {
+    "id": 41,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "single",
+    "question": "Sebuah kotak class pada UML Class Diagram standar terdiri dari 3 kompartemen (baris). Urutan isi dari baris paling atas ke paling bawah adalah...",
+    "options": [
+      "Atribut, Nama Class, Method",
+      "Nama Class, Method, Atribut",
+      "Nama Class, Atribut, Method",
+      "Package, Nama Class, Relasi",
+      "Constructor, Atribut, Method"
+    ],
+    "correct_answer": "Nama Class, Atribut, Method",
+    "explanation": "Struktur baku kotak Class Diagram terdiri dari 3 bagian berurutan dari atas ke bawah: (1) Nama Class, (2) Daftar Atribut/Variabel/Konstanta, dan (3) Daftar Method/Operasi."
+  },
+  {
+    "id": 42,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "single",
+    "question": "Pada UML Class Diagram, arti dari: (1) method dicetak miring (italic), (2) atribut digarisbawahi (underline), dan (3) simbol visibility '#' serta '~' secara berurutan adalah...",
+    "options": [
+      "static, abstract, private, protected",
+      "abstract, static, protected, default",
+      "final, static, public, private",
+      "abstract, final, default, protected",
+      "concrete, static, protected, private"
+    ],
+    "correct_answer": "abstract, static, protected, default",
+    "explanation": "Notasi UML Class Diagram: italic = abstract; underline = static; + = public; - = private; # = protected; ~ = default."
+  },
+  {
+    "id": 43,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "single",
+    "question": "Perhatikan spesifikasi kotak UML Class Diagram berikut. Manakah konversi source code Java yang PALING TEPAT?",
+    "code_snippet": "+---------------------------------------+\n|                Nasabah                |\n+---------------------------------------+\n| - saldo: double                       |\n| # id: String                          |\n| ~ cabang: String                      |\n+---------------------------------------+\n| + Nasabah(id: String)                 |\n| + withdraw(jumlah: double): boolean   |\n+---------------------------------------+",
+    "options": [
+      "public class Nasabah { public double saldo; private String id; protected String cabang; public void Nasabah(String id){} public boolean withdraw(double jumlah){...} }",
+      "public class Nasabah { private double saldo; protected String id; String cabang; public Nasabah(String id){} public boolean withdraw(double jumlah){...} }",
+      "public class Nasabah { private double saldo; protected String id; default String cabang; public Nasabah(String id){} public void withdraw(double jumlah){...} }",
+      "public class Nasabah { protected double saldo; private String id; String cabang; public Nasabah(String id){} public boolean withdraw(double jumlah){...} }",
+      "public abstract class Nasabah { private double saldo; protected String id; String cabang; public Nasabah(String id){} public boolean withdraw(double jumlah){...} }"
+    ],
+    "correct_answer": "public class Nasabah { private double saldo; protected String id; String cabang; public Nasabah(String id){} public boolean withdraw(double jumlah){...} }",
+    "explanation": "Pemetaan tepat: '-' → private, '#' → protected, '~' → default (ditulis tanpa keyword, bukan 'default String'), '+ Nasabah(id: String)' tanpa return type adalah constructor (bukan void), dan return type withdraw adalah boolean."
+  },
+  {
+    "id": 44,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "single",
+    "question": "Perhatikan potongan source code Java berikut. Bagaimana penulisan notasi UML Class Diagram yang BENAR untuk class tersebut?",
+    "code_snippet": "public interface IDataManager {\n    public static final String DB_NAME = \"kampus\";\n    public void addData();\n    public boolean deleteData(int id);\n}",
+    "options": [
+      "Header tanpa stereotype, atribut '- DB_NAME: String', method ditulis tegak",
+      "Header '<<Interface>>' di atas IDataManager, '+ DB_NAME: String' digarisbawahi & huruf kapital, serta method '+ addData(): void' dan '+ deleteData(id: int): boolean' dicetak miring (italic)",
+      "Header '<<Abstract>>' di atas IDataManager, atribut '# DB_NAME: String', method tanpa tipe kembalian",
+      "Header '<<Interface>>', atribut '~ dbName: String', method digarisbawahi (underline)",
+      "Header '<<Class>>', atribut '+ DB_NAME: String', method ditulis tebal (bold)"
+    ],
+    "correct_answer": "Header '<<Interface>>' di atas IDataManager, '+ DB_NAME: String' digarisbawahi & huruf kapital, serta method '+ addData(): void' dan '+ deleteData(id: int): boolean' dicetak miring (italic)",
+    "explanation": "Sesuai modul Class Diagram (T9-10): Interface diberi stereotype <<Interface>>, konstanta static final ditulis HURUF_KAPITAL + garis bawah (underline), dan method abstract ditulis miring (italic)."
+  },
+  {
+    "id": 45,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "single",
+    "question": "Perhatikan potongan kode Java berikut. Manakah representasi atribut dan method yang BENAR di dalam kotak UML Class Diagram?",
+    "code_snippet": "public abstract class Pegawai {\n    private String nip;\n    public static int totalPegawai;\n    public abstract double hitungGaji(int jamLembur);\n}",
+    "options": [
+      "Nama class tegak; + nip: String; - totalPegawai: int; + hitungGaji(int): double (tegak)",
+      "Nama class miring (italic); - nip: String; + totalPegawai: int (underline); + hitungGaji(jamLembur: int): double (italic)",
+      "Nama class miring (italic); # nip: String; + totalPegawai: int (italic); + hitungGaji(jamLembur: int): double (underline)",
+      "Nama class underline; - nip: String; ~ totalPegawai: int; - hitungGaji(jamLembur: int): double",
+      "Nama class miring (italic); - String: nip; + int: totalPegawai; + double: hitungGaji(int jamLembur)"
+    ],
+    "correct_answer": "Nama class miring (italic); - nip: String; + totalPegawai: int (underline); + hitungGaji(jamLembur: int): double (italic)",
+    "explanation": "Format UML adalah 'nama: Tipe' (bukan 'Tipe: nama'). Abstract class & abstract method dicetak miring (italic), member static digarisbawahi (underline), private memakai '-', dan public memakai '+'."
+  },
+  {
+    "id": 46,
+    "topic": "9. Class Diagram & Konversi Java",
+    "type": "multiple",
+    "question": "Pilih SEMUA pasangan konversi antara notasi UML Class Diagram dan kode Java yang BENAR!",
+    "options": [
+      "+ setNama(nama: String): void  ↔  public void setNama(String nama)",
+      "# saldo: Long  ↔  protected Long saldo;",
+      "~ wali: String  ↔  private String wali;",
+      "- nrp: String  ↔  private String nrp;",
+      "Nama method dicetak miring (italic)  ↔  method abstract",
+      "Atribut digarisbawahi (underline)  ↔  atribut static"
+    ],
+    "correct_answer": [
+      "+ setNama(nama: String): void  ↔  public void setNama(String nama)",
+      "# saldo: Long  ↔  protected Long saldo;",
+      "- nrp: String  ↔  private String nrp;",
+      "Nama method dicetak miring (italic)  ↔  method abstract",
+      "Atribut digarisbawahi (underline)  ↔  atribut static"
+    ],
+    "explanation": "Simbol '~' berpasangan dengan akses default (package-private: String wali;), BUKAN private (private adalah '-'). Kelima pasangan lainnya tepat."
+  },
+  {
+    "id": 47,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "multiple",
     "question": "Pilih SEMUA nama relasi yang TEPAT dan resmi terdapat pada UML Class Diagram!",
     "options": [
@@ -537,7 +755,7 @@
       "Interfensi",
       "Dependency (Dependensi)",
       "Realization (Realisasi)",
-      "Generalization (Generalisasi / Inheritance)",
+      "Inheritance / Generalization (Generalisasi)",
       "Reduksi",
       "Transisi"
     ],
@@ -547,45 +765,30 @@
       "Composition (Komposisi)",
       "Dependency (Dependensi)",
       "Realization (Realisasi)",
-      "Generalization (Generalisasi / Inheritance)"
+      "Inheritance / Generalization (Generalisasi)"
     ],
-    "explanation": "Terdapat 6 relasi standar pada UML Class Diagram: Association, Aggregation, Composition, Dependency, Generalization (Inheritance), dan Realization. Istilah Interfensi, Reduksi, dan Transisi bukan relasi Class Diagram."
+    "explanation": "Terdapat 6 relasi standar pada UML Class Diagram: Association, Aggregation, Composition, Dependency, Inheritance/Generalization, dan Realization. Interfensi, Reduksi, dan Transisi adalah istilah pengecoh."
   },
   {
-    "id": 35,
-    "topic": "UML Class Diagram & Coupling",
+    "id": 48,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "single",
-    "question": "Pada UML Class Diagram, jika sebuah nama method ditulis dengan huruf miring (italic), sebuah atribut diberi garis bawah (underline), dan diawali simbol '~', maka arti ketiganya secara berurutan adalah...",
+    "question": "Pasangkan simbol panah UML berikut dengan nama relasinya yang tepat:\n1) Garis solid + panah segitiga putih kosong (───▷)\n2) Garis putus-putus + panah segitiga putih kosong (- - ▷)\n3) Garis putus-putus + panah terbuka (- - >)\n4) Garis solid + wajik hitam penuh (◆───)",
     "options": [
-      "static, abstract, protected",
-      "abstract, static, default",
-      "final, private, default",
-      "abstract, final, protected",
-      "overriding, static, private"
+      "1: Realization, 2: Generalization, 3: Association, 4: Aggregation",
+      "1: Generalization, 2: Realization, 3: Dependency, 4: Composition",
+      "1: Association, 2: Dependency, 3: Realization, 4: Composition",
+      "1: Generalization, 2: Dependency, 3: Realization, 4: Aggregation",
+      "1: Realization, 2: Dependency, 3: Association, 4: Composition"
     ],
-    "correct_answer": "abstract, static, default",
-    "explanation": "Konvensi notasi UML Class Diagram: cetak miring (italic) = abstract; garis bawah (underline) = static; simbol visibility: + (public), - (private), # (protected), ~ (default)."
+    "correct_answer": "1: Generalization, 2: Realization, 3: Dependency, 4: Composition",
+    "explanation": "Garis solid + segitiga kosong = Generalization (extends). Garis putus-putus + segitiga kosong = Realization (implements). Garis putus-putus + panah terbuka = Dependency. Garis solid + wajik hitam penuh = Composition."
   },
   {
-    "id": 36,
-    "topic": "UML Class Diagram & Coupling",
+    "id": 49,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "single",
-    "question": "Pasangkan simbol panah UML berikut dengan nama relasinya yang paling tepat:\n1) Garis putus-putus dengan panah segitiga putih kosong (- - -▷)\n2) Garis solid dengan wajik putih/kosong (◇───)\n3) Garis solid dengan wajik hitam/penuh (◆───)",
-    "options": [
-      "1: Dependency, 2: Composition, 3: Aggregation",
-      "1: Realization, 2: Aggregation, 3: Composition",
-      "1: Generalization, 2: Aggregation, 3: Composition",
-      "1: Realization, 2: Composition, 3: Aggregation",
-      "1: Dependency, 2: Association, 3: Composition"
-    ],
-    "correct_answer": "1: Realization, 2: Aggregation, 3: Composition",
-    "explanation": "Garis putus-putus + segitiga putih = Realization (implements interface). Garis solid + wajik kosong = Aggregation (has-a lemah). Garis solid + wajik hitam penuh = Composition (kepemilikan kuat/lifecycle terikat)."
-  },
-  {
-    "id": 37,
-    "topic": "UML Class Diagram & Coupling",
-    "type": "single",
-    "question": "Perhatikan potongan kode Java berikut. Relasi UML Class Diagram apa yang paling tepat antara class Mahasiswa dan class Tugas?",
+    "question": "Perhatikan kode Java berikut. Relasi UML Class Diagram apa yang paling tepat antara class Mahasiswa dan class Tugas?",
     "code_snippet": "public class Mahasiswa {\n    public String nrp;\n    public String nama;\n    public void kerjakanTugas(Tugas tugas) {\n        System.out.println(\"Mengerjakan \" + tugas.getNama());\n    }\n}",
     "options": [
       "Composition",
@@ -595,30 +798,14 @@
       "Realization"
     ],
     "correct_answer": "Dependency",
-    "explanation": "Objek Tugas hanya muncul sebagai parameter lokal di dalam method kerjakanTugas() — tidak menjadi atribut global dan tidak ada instansiasi 'new Tugas()' di dalam Mahasiswa. Ini merupakan ciri khas relasi Dependency."
+    "explanation": "Objek Tugas hanya digunakan secara sementara sebagai parameter lokal di method kerjakanTugas(), tidak menjadi atribut global, dan tidak ada 'new Tugas()' di dalam Mahasiswa → ciri khas Dependency."
   },
   {
-    "id": 38,
-    "topic": "UML Class Diagram & Coupling",
+    "id": 50,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "single",
-    "question": "Perhatikan potongan kode Java berikut. Relasi UML Class Diagram apa yang terbentuk antara class Mahasiswa dengan SmartCard dan Email?",
-    "code_snippet": "public class Mahasiswa {\n    public SmartCard smartCard;\n    public Email email = new Email();\n\n    public Mahasiswa() {\n        this.smartCard = new SmartCard();\n    }\n}",
-    "options": [
-      "Dependency",
-      "Association",
-      "Aggregation",
-      "Composition",
-      "Generalization"
-    ],
-    "correct_answer": "Composition",
-    "explanation": "SmartCard dan Email menjadi atribut global di Mahasiswa DAN langsung diinstansiasi (new) pada saat deklarasi atribut atau di dalam Constructor Mahasiswa. Lifecycle keduanya terikat erat dengan objek Mahasiswa → Composition."
-  },
-  {
-    "id": 39,
-    "topic": "UML Class Diagram & Coupling",
-    "type": "single",
-    "question": "Perhatikan potongan kode Java berikut. Relasi UML Class Diagram apa yang tepat antara class Mahasiswa dan class Jurusan?",
-    "code_snippet": "public class Mahasiswa {\n    public String nama;\n    public Jurusan jurusan;\n\n    public void setJurusan(Jurusan jurusan) {\n        this.jurusan = jurusan;\n    }\n}",
+    "question": "Perhatikan kode Java berikut. Relasi UML Class Diagram apa yang terbentuk antara class Mahasiswa dan class Jurusan?",
+    "code_snippet": "public class Mahasiswa {\n    public String nama;\n    public Jurusan jurusan;\n\n    public void setJurusan(Jurusan jurusan) {\n        this.jurusan = jurusan;\n    }\n    public Jurusan getJurusan() {\n        return this.jurusan;\n    }\n}",
     "options": [
       "Dependency",
       "Association",
@@ -627,28 +814,75 @@
       "Inheritance"
     ],
     "correct_answer": "Association",
-    "explanation": "Jurusan menjadi atribut global pada class Mahasiswa, tetapi Mahasiswa TIDAK melakukan instansiasi 'new Jurusan()'; objek Jurusan dibuat di luar lalu di-assign via setter. Sesuai modul PENS, pola ini adalah Association."
+    "explanation": "Jurusan menjadi atribut global di Mahasiswa, namun Mahasiswa TIDAK melakukan 'new Jurusan()' (objek dibuat di luar lalu di-assign via setter). Sesuai modul PENS, pola ini adalah Association."
   },
   {
-    "id": 40,
-    "topic": "UML Class Diagram & Coupling",
+    "id": 51,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "single",
-    "question": "Sebuah jendela GUI 'FrameRegister' terdiri dari komponen UI 'TextField', 'PasswordField', dan 'Button' yang dibuat saat FrameRegister diinstansiasi dan ikut hancur jika FrameRegister ditutup/dihancurkan. Hubungan yang tepat antara FrameRegister dengan komponen-komponen tersebut adalah...",
+    "question": "Perhatikan kode Java berikut. Mengapa relasi antara class Mahasiswa dan class EMoney pada kode ini dikategorikan sebagai Aggregation (bukan Composition)?",
+    "code_snippet": "public class Mahasiswa {\n    public EMoney eMoney;\n\n    public void activateEMoney() {\n        this.eMoney = new EMoney();\n    }\n}",
     "options": [
+      "Karena EMoney hanya berupa parameter lokal tanpa instansiasi",
+      "Karena EMoney diinstansiasi (new EMoney()) secara opsional di dalam method biasa, bukan langsung saat deklarasi atribut atau di dalam constructor",
+      "Karena Mahasiswa meng-extends class EMoney",
+      "Karena EMoney adalah sebuah interface",
+      "Karena atribut eMoney bermodifier public"
+    ],
+    "correct_answer": "Karena EMoney diinstansiasi (new EMoney()) secara opsional di dalam method biasa, bukan langsung saat deklarasi atribut atau di dalam constructor",
+    "explanation": "Sesuai modul PENS (T9-10): pada Aggregation (has-a), instansiasi dilakukan di method biasa (atau sebagai objek lokal), sehingga objek Mahasiswa bisa hidup tanpa langsung memiliki EMoney. Pada Composition, instansiasi wajib dilakukan saat deklarasi atribut atau di dalam Constructor."
+  },
+  {
+    "id": 52,
+    "topic": "10. Class Relationship & Multiplicity",
+    "type": "single",
+    "question": "Perhatikan kode Java berikut. Relasi UML Class Diagram apa yang terbentuk antara class FrameRegister dengan TextField dan Button?",
+    "code_snippet": "public class FrameRegister {\n    private TextField txtUser = new TextField();\n    private Button btnDaftar;\n\n    public FrameRegister() {\n        this.btnDaftar = new Button();\n    }\n}",
+    "options": [
+      "Dependency",
       "Association",
       "Aggregation",
       "Composition",
-      "Dependency",
-      "Generalization"
+      "Realization"
     ],
     "correct_answer": "Composition",
-    "explanation": "Komponen UI milik FrameRegister tidak dapat berdiri sendiri di luar frame induknya dan memiliki siklus hidup (lifecycle) yang terikat penuh pada FrameRegister → relasi Composition (wajik hitam)."
+    "explanation": "TextField dan Button adalah atribut global yang langsung diinstansiasi (new) pada deklarasi atribut dan di dalam Constructor FrameRegister. Lifecycle komponen UI terikat penuh pada FrameRegister → Composition (wajik hitam)."
   },
   {
-    "id": 41,
-    "topic": "UML Class Diagram & Coupling",
+    "id": 53,
+    "topic": "10. Class Relationship & Multiplicity",
     "type": "single",
-    "question": "Perhatikan deskripsi graf relasi UML Class Diagram di bawah ini. Berapakah nilai Fan-Out dan Fan-In dari ClassB secara berurutan?",
+    "question": "Perhatikan diagram relasi beserta Multiplicity berikut:\n\nDosen [1] ────────── [0..*] Mahasiswa\n\nManakah interpretasi yang PALING TEPAT dari notasi multiplicity tersebut?",
+    "options": [
+      "Satu Dosen wajib membimbing minimal 1 Mahasiswa, dan satu Mahasiswa bisa memiliki banyak Dosen",
+      "Satu Dosen dapat membimbing nol atau banyak Mahasiswa, dan setiap satu Mahasiswa dibimbing oleh tepat satu Dosen",
+      "Nol atau banyak Dosen dapat membimbing tepat satu Mahasiswa",
+      "Satu Dosen hanya boleh membimbing maksimal satu Mahasiswa",
+      "Dosen dan Mahasiswa tidak boleh memiliki hubungan jika Mahasiswa berjumlah 0"
+    ],
+    "correct_answer": "Satu Dosen dapat membimbing nol atau banyak Mahasiswa, dan setiap satu Mahasiswa dibimbing oleh tepat satu Dosen",
+    "explanation": "Cara baca Multiplicity: angka di sisi kanan (0..*) menjelaskan jumlah objek Mahasiswa per 1 Dosen ('nol atau banyak'). Angka di sisi kiri (1) menjelaskan jumlah objek Dosen per 1 Mahasiswa ('tepat satu')."
+  },
+  {
+    "id": 54,
+    "topic": "10. Class Relationship & Multiplicity",
+    "type": "single",
+    "question": "Pada UML Class Diagram terdapat relasi Composition dengan multiplicity:\n\nPesanan [1] ◆──────── [1..*] ItemPesanan\n\nJika dikonversi ke source code Java, representasi atribut di dalam class Pesanan dan makna '1..*' yang paling tepat adalah...",
+    "options": [
+      "private ItemPesanan item; — artinya satu Pesanan boleh tidak memiliki ItemPesanan (0 item)",
+      "private List<ItemPesanan> items; (atau ItemPesanan[]) — artinya satu Pesanan wajib memiliki minimal satu hingga banyak ItemPesanan",
+      "private Pesanan[] pesanan; — artinya satu ItemPesanan memiliki banyak Pesanan",
+      "private ItemPesanan item; — artinya satu Pesanan memiliki tepat 1 ItemPesanan saja",
+      "public void proses(ItemPesanan item) — tanpa atribut global di Pesanan"
+    ],
+    "correct_answer": "private List<ItemPesanan> items; (atau ItemPesanan[]) — artinya satu Pesanan wajib memiliki minimal satu hingga banyak ItemPesanan",
+    "explanation": "Multiplicity '1..*' berarti minimal 1 sampai banyak (tidak boleh kosong). Karena jumlah objeknya bisa lebih dari satu, di Java direpresentasikan dengan koleksi (List<ItemPesanan> / ArrayList) atau array (ItemPesanan[])."
+  },
+  {
+    "id": 55,
+    "topic": "10. Class Relationship & Multiplicity",
+    "type": "single",
+    "question": "Perhatikan graf relasi UML Class Diagram berikut. Berapakah nilai Fan-Out dan Fan-In dari ClassB secara berurutan?",
     "code_snippet": "Relasi pada Diagram:\n• ClassB ───▷ ClassA          (ClassB extends ClassA)\n• ClassB - - > ClassC          (ClassB depends on ClassC)\n• ClassD ───▷ ClassB          (ClassD extends ClassB)\n• ClassE ◆─── ClassB          (ClassE memiliki ClassB)\n• ClassF - - > ClassB          (ClassF depends on ClassB)",
     "options": [
       "Fan-Out = 2, Fan-In = 3",
@@ -658,148 +892,6 @@
       "Fan-Out = 2, Fan-In = 2"
     ],
     "correct_answer": "Fan-Out = 2, Fan-In = 3",
-    "explanation": "Fan-Out (ketergantungan keluar) dari ClassB = 2 (merujuk keluar ke ClassA dan ClassC). Fan-In (ketergantungan masuk) ke ClassB = 3 (ClassD, ClassE, dan ClassF bergantung/merujuk ke ClassB)."
-  },
-  {
-    "id": 42,
-    "topic": "Dasar Java, Operator & Flow Control",
-    "type": "multiple",
-    "question": "Pilih SEMUA deklarasi identifier atau numeric literal (Java 7+) yang LEGAL (valid) berikut ini!",
-    "options": [
-      "int $gaji_pokok = 5_000_000;",
-      "int 3_node = 10;",
-      "float pi = 3_.14F;",
-      "long kartu = 1234_5678_9012L;",
-      "int _nilai = 100;",
-      "int goto = 5;"
-    ],
-    "correct_answer": [
-      "int $gaji_pokok = 5_000_000;",
-      "long kartu = 1234_5678_9012L;",
-      "int _nilai = 100;"
-    ],
-    "explanation": "Identifier boleh diawali huruf, $, atau _ (tidak boleh angka seperti 3_node dan tidak boleh reserved keyword seperti goto/const). Underscore pada angka hanya boleh di antara digit (3_.14F ilegal karena bersebelahan dengan titik desimal)."
-  },
-  {
-    "id": 43,
-    "topic": "Dasar Java, Operator & Flow Control",
-    "type": "single",
-    "question": "Perhatikan potongan kode berikut. Output apa yang akan ditampilkan ke layar?",
-    "code_snippet": "int x = 5;\nif (x > 10 && ++x > 5) {\n    System.out.println(\"A\");\n}\nSystem.out.println(x);",
-    "options": [
-      "A diikuti 6",
-      "5",
-      "6",
-      "A diikuti 5",
-      "Compile error"
-    ],
-    "correct_answer": "5",
-    "explanation": "Operator '&&' adalah short-circuit AND. Karena kondisi kiri (x > 10) sudah bernilai false, operan kanan (++x > 5) TIDAK dievaluasi sama sekali, sehingga nilai x tetap 5. (Berbeda dengan '&' yang selalu mengevaluasi kedua sisi)."
-  },
-  {
-    "id": 44,
-    "topic": "Dasar Java, Operator & Flow Control",
-    "type": "single",
-    "question": "Manakah pernyataan yang SALAH mengenai statement percabangan dan perulangan (Flow Control) di Java?",
-    "options": [
-      "Ekspresi di dalam if(...) harus bertipe boolean, bukan angka int",
-      "Perulangan do-while selalu mengeksekusi isi blok minimal satu kali meskipun kondisi awal false",
-      "Statement switch dapat menerima ekspresi bertipe double dan boolean",
-      "Keyword continue melewatkan sisa iterasi saat ini dan melanjutkan ke iterasi berikutnya",
-      "Sejak Java SE 7, tipe String sudah didukung pada ekspresi switch"
-    ],
-    "correct_answer": "Statement switch dapat menerima ekspresi bertipe double dan boolean",
-    "explanation": "Statement switch di Java hanya menerima byte, short, char, int, enum, dan String (Java 7+). Tipe floating-point (float/double), long, dan boolean TIDAK diizinkan pada switch."
-  },
-  {
-    "id": 45,
-    "topic": "String, Buffer & Builder",
-    "type": "single",
-    "question": "Perhatikan potongan kode perbandingan String berikut. Output apa yang dicetak ke layar?",
-    "code_snippet": "String s1 = \"PENS\";\nString s2 = \"PENS\";\nString s3 = new String(\"PENS\");\n\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3) + \" \" + s1.equals(s3));",
-    "options": [
-      "true true true",
-      "true false true",
-      "false false true",
-      "true false false",
-      "false true false"
-    ],
-    "correct_answer": "true false true",
-    "explanation": "s1 dan s2 adalah literal yang sama sehingga berbagi alamat di String Pool (s1 == s2 adalah true). s3 dibuat dengan new sehingga mendapat alamat baru di heap (s1 == s3 adalah false). Method .equals() membandingkan isi teks sehingga s1.equals(s3) bernilai true."
-  },
-  {
-    "id": 46,
-    "topic": "String, Buffer & Builder",
-    "type": "single",
-    "question": "Perbedaan utama antara String, StringBuffer, dan StringBuilder di Java adalah...",
-    "options": [
-      "String mutable, sedangkan StringBuffer dan StringBuilder immutable",
-      "String immutable; StringBuffer mutable & synchronized (thread-safe); StringBuilder mutable & non-synchronized",
-      "StringBuffer tidak aman untuk multithreading, sedangkan StringBuilder aman untuk multithreading",
-      "StringBuilder tidak dapat menggunakan method append()",
-      "Ketiganya bersifat immutable dan disimpan di String Pool"
-    ],
-    "correct_answer": "String immutable; StringBuffer mutable & synchronized (thread-safe); StringBuilder mutable & non-synchronized",
-    "explanation": "String bersifat immutable. StringBuffer dan StringBuilder keduanya mutable (isi dapat berubah dinamis tanpa membuat objek baru), dengan perbedaan StringBuffer synchronized (aman multi-thread) sedangkan StringBuilder non-synchronized (lebih cepat untuk single-thread)."
-  },
-  {
-    "id": 47,
-    "topic": "Exception Handling",
-    "type": "single",
-    "question": "Manakah pernyataan yang PALING TEPAT mengenai mekanisme Exception Handling di Java?",
-    "options": [
-      "Blok finally hanya dieksekusi apabila terjadi exception di blok try",
-      "Keyword throw ditulis di header method, sedangkan throws ditulis di dalam body method",
-      "Blok finally selalu dieksekusi baik terjadi exception maupun tidak terjadi exception",
-      "NullPointerException dan ArithmeticException adalah contoh Error yang tidak termasuk Exception",
-      "Custom exception dibuat dengan cara mewarisi class java.lang.Error"
-    ],
-    "correct_answer": "Blok finally selalu dieksekusi baik terjadi exception maupun tidak terjadi exception",
-    "explanation": "Blok finally selalu dijalankan (ada maupun tidak ada exception). Keyword throw berada di body untuk melempar objek exception, sedangkan throws di header method. NullPointerException & ArithmeticException adalah RuntimeException (Unchecked), dan custom exception dibuat dengan extends Exception."
-  },
-  {
-    "id": 48,
-    "topic": "Exception Handling",
-    "type": "single",
-    "question": "Diketahui method pada superclass dideklarasikan:\n\npublic void bacaFile() throws IOException\n\nBerdasarkan aturan Overriding dan Exception di Java, manakah deklarasi overriding method di subclass yang ILEGAL (compile error)?",
-    "options": [
-      "public void bacaFile() throws IOException",
-      "public void bacaFile() throws FileNotFoundException",
-      "public void bacaFile()",
-      "public void bacaFile() throws Exception",
-      "public void bacaFile() throws EOFException"
-    ],
-    "correct_answer": "public void bacaFile() throws Exception",
-    "explanation": "Overriding method hanya boleh melempar checked exception yang SAMA, SUBCLASS-nya (seperti FileNotFoundException atau EOFException), atau LEBIH SEDIKIT (bahkan tidak melempar). Melempar superclass-nya (Exception) adalah compile error."
-  },
-  {
-    "id": 49,
-    "topic": "Collections API",
-    "type": "single",
-    "question": "Pasangan karakteristik antara interface List, Set, dan Map pada Java Collections API yang BENAR adalah...",
-    "options": [
-      "List: menolak duplikat; Set: terurut & menerima duplikat; Map: key boleh duplikat",
-      "List: terurut (ordered) & menerima duplikat; Set: tidak terurut & menolak duplikat; Map: menyimpan pasangan key unik & value",
-      "List: tidak terurut; Set: menerima duplikat; Map: subinterface langsung dari List",
-      "List: hanya untuk tipe primitif; Set: terurut descending; Map: value tidak boleh duplikat",
-      "Ketiganya menolak elemen duplikat dan selalu terurut ascending"
-    ],
-    "correct_answer": "List: terurut (ordered) & menerima duplikat; Set: tidak terurut & menolak duplikat; Map: menyimpan pasangan key unik & value",
-    "explanation": "List menjaga urutan elemen dan menerima duplikat (ArrayList, LinkedList, Vector). Set menolak elemen duplikat (HashSet unordered, TreeSet sorted). Map memetakan key unik ke value (value boleh duplikat; HashMap, Hashtable, TreeMap)."
-  },
-  {
-    "id": 50,
-    "topic": "Collections API",
-    "type": "single",
-    "question": "Interface pada Java Collections API yang mendukung penelusuran (iterasi) elemen List dalam DUA ARAH (maju dengan next() dan mundur dengan previous()) adalah...",
-    "options": [
-      "Iterator",
-      "Enumeration",
-      "ListIterator",
-      "Comparable",
-      "Iterable"
-    ],
-    "correct_answer": "ListIterator",
-    "explanation": "Iterator dan Enumeration hanya mendukung iterasi satu arah (sequential forward). ListIterator adalah subinterface Iterator khusus untuk List yang mendukung navigasi dua arah (next() dan previous())."
+    "explanation": "Fan-Out (ketergantungan keluar dari ClassB) = 2 (merujuk ke ClassA dan ClassC). Fan-In (ketergantungan masuk ke ClassB) = 3 (ClassD, ClassE, dan ClassF bergantung pada ClassB)."
   }
 ]
